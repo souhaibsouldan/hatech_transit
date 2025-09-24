@@ -1,0 +1,124 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>    
+<template id="hatech_transit.report_job_description">
+ <t t-call="web.html_container">
+        <t t-foreach="docs" t-as="o">
+            <t t-call="web.external_layout">
+         
+                <div class="page" style="font-size: 14px; padding: 5px 40px 20px 40px;">
+              <h3 style="text-align: center; font-size: 28px; font-weight: bold; margin-top: 0;">Job description</h3>
+            <p style="text-align: right; font-size: 14px; margin-top: -10px; margin-bottom: 20px; padding-right: 40px;">
+                Date: <span t-esc="time.strftime('%d/%m/%Y %H:%M')"/>
+            </p>
+
+               <!-- Informations Générales -->
+          <table style="width:100%; border-collapse: collapse; margin-bottom: 25px;">
+            <tr><td style="margin: 10px 0;  padding:5px;text-align: center;" ><strong>Client </strong> </td><td style="text-align: center;"> <strong><span t-field="o.transitor_id"/></strong></td></tr>
+            <tr><td style="margin: 10px 0;  padding:5px;text-align: center;"><strong>Job No </strong></td><td style="text-align: center;"><strong><span t-field="o.name"/></strong></td></tr>
+              <tr><td style="margin: 10px 0;  padding:5px;text-align: center;"><strong>Customer File Reference </strong></td><td style="text-align: center;"><strong><span t-field="o.atd_operation"/></strong></td></tr>
+            <tr><td style="margin: 10px 0;  padding:5px;text-align: center;"><strong>Invoice </strong></td><td/></tr>
+            <tr><td style="margin: 10px 0;  padding:5px;text-align: center;"><strong>Type Of Operation </strong></td><td style="text-align: center;"><strong><span t-field="o.dossier_type"/></strong></td></tr>
+          </table>
+
+                <!-- Shipment Details -->
+                <h3 style="margin: 10px 0; background:#f2f2f2; padding:5px;">SHIPMENT DETAILS</h3>
+                 <table style="width: 100%; border: 1px solid black; border-collapse: collapse; font-family: Arial, sans-serif;">
+        <thead>
+           
+            <tr>
+                <td colspan="6" style="border: 1px solid black; text-align: center;">
+                    <strong><span t-field="o.reference_dossier_type"/> : </strong> <span t-field="o.reference_dossier"/>
+                </td>
+            </tr>
+            <tr>
+                <th colspan="6" style="text-align: center; border: 1px solid black;">
+                   <strong> Cargo Term :</strong> <span t-field="o.goods_type"/>
+                </th>
+            </tr>
+        </thead>
+        <tbody>
+            <tr>
+                <td colspan="2" style="padding:5px;"><strong> Nbre of Packages :</strong> <span t-field="o.number_package"/> </td>
+                <td colspan="2" style="padding:5px;"><strong>Nbre of cont : </strong> <t t-set="total_containers" t-value="(o.container_20 or 0) + (o.container_40 or 0)"/>
+    <span t-esc="total_containers"/></td>
+                <td colspan="2" style="padding:5px;"></td>
+            </tr>
+            <tr>
+                <td colspan="2" style="padding:5px;"><strong>Type of Cargos : </strong> <span t-field="o.type_of_cargos"/></td>
+                <td colspan="2" style="padding:5px;"><strong>Size/Type  :</strong>  <strong> 20P = </strong> <span t-field="o.container_20"/>  <strong> 40P = </strong> <span t-field="o.container_40"/></td>
+                <td colspan="2" style="padding:5px;"></td>
+            </tr>
+            <tr>
+                <td colspan="2" style="padding:5px;"><strong>Gross Weight (kgs) : </strong> <span t-field="o.total_weight"/></td>
+               
+                <td style="padding:5px;"><strong>Measure : </strong><span t-field="o.total_weight_cbm"/></td>
+                <td colspan="2" style="padding:5px;"><strong>cbm : </strong><span t-field="o.total_weight_cbm"/></td>
+            </tr>
+            <tr>
+                <td colspan="6" style="padding:5px;"><strong>Cargos Description : </strong> <span t-field="o.description"/> </td>
+            </tr>
+            <tr>
+                <td colspan="6" style="padding:5px;"><strong>Delivery Locatio : </strong> <span t-field="o.destination_goods"/> </td>
+            </tr>
+            <tr>
+                <td colspan="6" style="padding:5px;"><strong>ETA/ETD : </strong> <span t-field="o.date_arrivee"/></td>
+            </tr>
+            <tr>
+                <td colspan="6" style="padding:5px;"><strong>On/Ex Vessel/ Voy : </strong><span t-field="o.vessel"/> / <span t-field="o.numero_voyage"/></td>
+            </tr>
+            <tr>
+                <td colspan="6" style="padding:5px;"><strong>Agency/Lin : </strong> <span t-field="o.shippingline_id.name"/></td>
+            </tr>
+        </tbody>
+    </table>
+                
+                   
+               <!-- Disbursements -->
+                <h3 style="margin: 10px 0; background:#f2f2f2; padding:5px;">DISBURSEMENTS</h3>
+                <table style="width:100%; border:1px solid #000; border-collapse: collapse; margin-bottom: 20px;">
+                    <tr>
+                        <th colspan="3" style="border:1px solid #000;"><strong>GENERAL CARGO</strong></th>
+                        <th colspan="3" style="border:1px solid #000;"><strong>CONTAINERS</strong></th>
+                    </tr>
+                    <tr>
+                        <td style="border:1px solid #000;">Export Local Charge</td><td style="border:1px solid #000;">☐</td><td style="border:1px solid #000;">☐</td>
+                        <td style="border:1px solid #000;">D/O Charge</td><td style="border:1px solid #000;">☐</td><td style="border:1px solid #000;">☐</td>
+                    </tr>
+                    <tr>
+                        <td style="border:1px solid #000;">Declaration fee</td><td style="border:1px solid #000;">☐</td><td style="border:1px solid #000;">☐</td>
+                        <td style="border:1px solid #000;">Declaration fee</td><td style="border:1px solid #000;">☐</td><td style="border:1px solid #000;">☐</td>
+                    </tr>
+                    <tr>
+                        <td style="border:1px solid #000;">Port charges</td><td style="border:1px solid #000;">☐</td><td style="border:1px solid #000;">☐</td>
+                        <td style="border:1px solid #000;">Line Storage charge</td><td style="border:1px solid #000;">☐</td><td style="border:1px solid #000;">☐</td>
+                    </tr>
+                    <tr>
+                        <td style="border:1px solid #000;">Penalty charges</td><td style="border:1px solid #000;">☐</td><td style="border:1px solid #000;">☐</td>
+                        <td style="border:1px solid #000;">Custom penalty charges</td><td style="border:1px solid #000;">☐</td><td style="border:1px solid #000;">☐</td>
+                    </tr>
+                </table>
+
+                <!-- Operation and Clearance Status -->
+                <h3 style="margin: 10px 0; background:#f2f2f2; padding:5px;">OPERATION AND CLEARANCE STATUS</h3>
+                <table style="width:100%; border:1px solid #000; border-collapse: collapse;">
+                    <tr>
+                        <td style="border:1px solid #000;"><strong>Notification received Date</strong></td><td style="border:1px solid #000;"><span t-field="o.notification_received_date"/></td>
+                        <td style="border:1px solid #000;"><strong>Full Docs receipt Date</strong></td><td style="border:1px solid #000;"><span t-field="o.received_date"/></td>
+                    </tr>
+                    <tr>
+                        <td style="border:1px solid #000;"><strong>Truck Arrival Date</strong></td><td style="border:1px solid #000;"/>
+                        <td style="border:1px solid #000;"><strong>Offloading Date</strong></td><td style="border:1px solid #000;"><span t-field="o.offloading_date"/></td>
+                    </tr>
+                    <tr>
+                        <td style="border:1px solid #000;"><strong>Custom Declaration Number</strong></td><td style="border:1px solid #000;"/>
+                        <td style="border:1px solid #000;"><strong>File Closed Date</strong></td><td style="border:1px solid #000;"/>
+                    </tr>
+                </table>
+
+            </div>
+ 
+</t>
+</t>
+</t>
+</template>
+</odoo>

@@ -1,0 +1,119 @@
+<?xml version="1.0"?>
+<openerp>
+<data>
+<template id="hatech_transit.report_summary_invoice_document">
+             <t t-call="web.external_layout">
+             <!-- t t-foreach="docs" t-as="o"-->
+             
+                                   
+                 <t t-set="address">
+                  <span>   <h3>
+                    <strong>To :</strong>
+                      </h3> 
+                 </span> 
+                    <address t-field="o.partner_id" t-options='{"widget": "contact", "fields": ["address", "name"], "no_marker": True}' />
+                    <div t-if="o.partner_id.vat" class="mt16">
+                        <t t-if="o.company_id.country_id.vat_label" t-esc="o.company_id.country_id.vat_label" id="inv_tax_id_label"/>
+                        <t t-else="">Tax ID</t>: <span t-field="o.partner_id.vat"/></div>
+                </t>    
+                 <br/>     <br/>  
+             
+                <div class="page">
+                                 
+
+                           
+                       <br/><br/> Please find the following document and after signing , send it back to us .
+                        
+                        <div class="col-xs-12">
+                      <br/>     <br/>  
+                            <!-- p>Period: <span t-esc="date_begin" t-esc-options="{&quot;widget&quot;:&quot;date&quot;}"/> - <span t-esc="date_end" t-esc-options="{&quot;widget&quot;:&quot;date&quot;}"/></p-->
+                             <br/>  
+                            <t t-set="amount_untaxed" t-value="0"/>
+                            <t t-set="amount_tax" t-value="0"/>
+                            <t t-set="amount_total" t-value="0"/>
+                            <table class="table table-condensed">
+                                <thead>
+                                    <tr>
+                                        <th>Job N°</th>
+                                       <th>B/L N°</th>
+                                        <th>Invoice N°</th> 
+                                        <th>Description</th>                             
+                                        <!--th>Customer</th
+                                        
+
+
+
+                                        
+                                        <th t-if="o.partner_id.name=='ATD'">ATD N°</th>
+                                        <th>Date</th>         
+                                                                              
+                                        <th class="text-right">Total</th>
+                                    </tr>
+                                   
+                                </thead>
+                                
+                                <tbody>
+                                    <t t-foreach="docs" t-as="o">
+                                         <t t-set="amount_total" t-value="amount_total + o.amount_total"/>
+                                        <tr>
+                                             <td><span t-field="o.atd_operation.name"/></td>
+                                              <td><span t-field="o.atd_operation.reference_dossier"/></td>
+                                              <td><span t-field="o.name"/></td>
+                                               <td><span t-field="o.atd_operation.description"/></td>
+                                              <td t-if="o.partner_id.name=='ATD'"> <span t-field="o.atd_operation.atd_operation"/></td>  
+
+                                            <td><span t-field="o.invoice_date" t-field-options="{&quot;widget&quot;:&quot;date&quot;}"/></td>  
+                                            <td class="text-right"><span t-field="o.amount_total" t-field-options="{&quot;widget&quot;: &quot;monetary&quot;, &quot;display_currency&quot;: &quot;o.currency_id&quot;}"/></td>
+                                        </tr>
+                                    </t>
+                                </tbody>
+                            </table>
+                        </div>
+                    </div>
+                    <div class="row">
+                        <div t-attf-class="#{'col-6' if report_type != 'html' else 'col-sm-7 col-md-6'} ml-auto">
+                            <table class="table table-sm" style="page-break-inside: avoid;">
+                               <tr>
+                                    <th><strong>Total DJF</strong></th>
+                                    <th class="text-right">
+                                         <span t-esc="amount_total" t-esc-options="{&quot;widget&quot;: &quot;monetary&quot;, &quot;display_currency&quot;: &quot;res_company.currency_id&quot;}"/>
+                                    </th>
+                                          </tr>
+                              <tr>
+                                 	<th><strong>Total USD</strong></th>
+                                    <th class="text-right">
+
+                                         <span t-esc="round((amount_total/175),0)"  t-esc-options="{&quot;display_currency&quot;: &quot;res_company.currency_id&quot;}"  /> $
+                                    </th>
+                                </tr>
+                                
+                                
+                            </table>
+
+                        </div>
+             
+                    </div>
+                      <div class="row">
+                            <div class="col-xs-3 col-md-3"><strong> Send by : <span t-field="o.user_id"/> </strong> </div>
+                            <div class="col-xs-3 col-md-3"><strong> Received By : ..........................</strong></div>
+                       </div>                    
+
+
+                
+            </t>
+            
+           
+        </template>
+        
+        <template id="report_summary_invoice">
+            <t t-call="web.html_container">
+                <t t-foreach="docs[0]" t-as="o">
+                    <t t-call="hatech_transit.report_summary_invoice_document" t-lang="lang"/>
+                
+            </t>
+            </t>
+        </template>
+        
+        </data>
+</openerp>
+        

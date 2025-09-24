@@ -1,0 +1,312 @@
+<?xml version="1.0" ?>
+<odoo>
+  <data noupdate="1">
+
+  	
+	<!-- Fournisseur  records -->
+	<record id="res_partner_1" model="res.partner">
+		<field name="name">ONEAD</field>		
+		<field name="company_type">company</field>
+		<field name="phone">+(253) 21 35 31 07</field>
+		<field name="mobile"></field>
+        <field name="supplier_rank">1</field>
+		<field name="email">oneadinfo@onead.dj</field>
+		<field name="website">https://www.onead.dj/</field>
+		<field name="image_1920" type="base64" file="hatech_transit/static/img/onead.jpg"/>
+	</record>
+	
+	<record id="res_partner_2" model="res.partner">
+		<field name="name">EDD</field>
+		<field name="company_type">company</field>
+		<field name="phone">+253 21 35 10 24</field>
+		<field name="mobile"> +253 21 34 10 24 </field>
+		<field name="supplier_rank">1</field>
+		<field name="email">clientele@edd-dj.com</field>
+		<field name="website">https://www.edd.dj/</field>
+		<field name="image_1920" type="base64" file="hatech_transit/static/img/eddlogo.png"/>
+	</record>
+
+	<record id="res_partner_3" model="res.partner">
+		<field name="name">Djibouti Telecom</field>
+		<field name="company_type">company</field>
+		<field name="phone">(+253)21321316</field>
+		<field name="mobile">(+253)21321316</field>
+		<field name="supplier_rank">1</field>		
+		<field name="email">contact@djiboutitelecom.dj</field>
+		<field name="website">http://www.djiboutitelecom.dj/</field>
+		<field name="image_1920" type="base64" file="hatech_transit/static/img/djib-tel.png"/>
+	</record>
+
+	<record id="res_partner_4" model="res.partner">
+		<field name="name">SGTD</field>
+		<field name="company_type">company</field>
+		<field name="phone">+ 253 21 351 284</field>
+		<field name="mobile">+ 253 21 317 317</field>
+		<field name="supplier_rank">1</field>
+		<field name="email">Customerservice.dct@dct.dj</field>
+		<field name="website">http://www.sgtd-terminal.com/</field>
+		<field name="image_1920" type="base64" file="hatech_transit/static/img/sgtd-logo-2.png"/>
+	</record>
+
+	<record id="res_partner_5" model="res.partner">
+		<field name="name">DMP</field>
+		<field name="company_type">company</field>
+		<field name="supplier_rank">1</field>
+		<field name="phone">+ 253 21 250 229</field>
+		<field name="mobile"></field>
+		<field name="email">customercare@port.dj</field>
+		<field name="website">https://www.portdedjibouti.djiboutitelecom</field>
+		<field name="image_1920" type="base64" file="hatech_transit/static/img/dmp.jpg"/>
+	</record>
+
+	<record id="res_partner_6" model="res.partner">
+		<field name="name">CNSS</field>
+		<field name="company_type">company</field>
+		<field name="supplier_rank">1</field>
+		<field name="phone">21 35 03 21</field>
+		<field name="mobile"></field>
+		<field name="email">direction.generale@cnss.dj</field>
+		<field name="website">http://www.cnss.dj/</field>
+		<field name="image_1920" type="base64" file="hatech_transit/static/img/cnss.jpg"/>
+	</record>
+
+	<record id="res_partner_7" model="res.partner">
+		<field name="name">Douane de Djibouti </field>
+		<field name="company_type">company</field>
+		<field name="supplier_rank">1</field>
+		<field name="phone">(+253) 21 32 71 71</field>
+		<field name="mobile"> 21 35 59 82</field>
+		<field name="email"></field>
+		<field name="website">http://www.douanes.dj/</field>
+		<field name="image_1920" type="base64" file="hatech_transit/static/img/douane.jpg"/>
+	</record>
+
+   	<record id="res_partner_8" model="res.partner">
+		<field name="name">ATD</field>
+		<field name="company_type">company</field>
+		<field name="customer_rank">1</field>
+		<field name="phone">(+253) 21 32 27 00</field>
+		<field name="mobile">77 02 60 54</field>
+		<field name="email"></field>
+		<field name="website">http://www.atd-gie.dj/</field>
+		<field name="image_1920" type="base64" file="hatech_transit/static/img/ATD.jpeg"/>
+	</record>
+
+
+
+ 	<!-- Shipping line records -->
+  
+	<record id="shipping_line_1" model="res.partner">
+		<field name="name"> PIL Djibouti </field>
+		<field name="company_type">company</field>
+		<field name="supplier_rank">1</field>
+		<field name="is_shipping_line">1</field>
+		
+	</record>
+
+	<record id="shipping_line_2" model="res.partner">
+		<field name="name"> MSC Djibouti </field>
+		<field name="company_type">company</field>
+		<field name="supplier_rank">1</field>
+		<field name="is_shipping_line">1</field>
+	 </record>
+
+	<record id="shipping_line_3" model="res.partner">
+		<field name="name">CMA-CGM </field>
+		<field name="company_type">company</field>
+		<field name="supplier_rank">1</field>
+		<field name="is_shipping_line">1</field>
+	</record>
+
+	<record id="shipping_line_4" model="res.partner">
+		<field name="name">MAERSK </field>
+		<field name="company_type">company</field>
+		<field name="supplier_rank">1</field>
+		<field name="is_shipping_line">1</field>
+	</record>
+
+	<record id="shipping_line_5" model="res.partner">
+		<field name="name">SABA INTERNATIONAL SHIPING </field>
+		<field name="company_type">company</field>
+		<field name="supplier_rank">1</field>
+		<field name="is_shipping_line">1</field>
+	</record>
+
+	<record id="shipping_line_6" model="res.partner">
+		<field name="name">SAFMARINE </field>
+		<field name="company_type">company</field>
+		<field name="supplier_rank">1</field>
+		<field name="is_shipping_line">1</field>
+	</record>
+
+	<record id="shipping_line_7" model="res.partner">
+		<field name="name">ESL </field>
+		<field name="company_type">company</field>
+		<field name="supplier_rank">1</field>
+		<field name="is_shipping_line">1</field>
+	</record>
+
+	<record id="shipping_line_8" model="res.partner">
+		<field name="name">MESSINA </field>
+		<field name="company_type">company</field>
+		<field name="supplier_rank">1</field>
+		<field name="is_shipping_line">1</field>
+
+	</record>
+
+	<record id="shipping_line_9" model="res.partner">
+		<field name="name">WEC LINE </field>
+		<field name="company_type">company</field>
+		<field name="supplier_rank">1</field>
+		<field name="is_shipping_line">1</field>
+
+	  </record>
+
+	<record id="shipping_line_10" model="res.partner">
+		<field name="name">SAVON RIES </field>
+		<field name="company_type">company</field>
+		<field name="supplier_rank">1</field>
+		<field name="is_shipping_line">1</field>
+	</record>
+
+	<record id="shipping_line_11" model="res.partner">
+		<field name="name">EVERGREEN LINE (EGL) </field>
+		<field name="company_type">company</field>
+		<field name="supplier_rank">1</field>
+		<field name="is_shipping_line">1</field>
+	</record>
+
+	<record id="shipping_line_12" model="res.partner">
+		<field name="name">DIAMOND SHIPPING SERVICES </field>
+		<field name="company_type">company</field>
+		<field name="supplier_rank">1</field>
+		<field name="is_shipping_line">1</field>
+	</record>
+
+	<record id="shipping_line_13" model="res.partner">
+		<field name="name">AFRICA SHIPPING LINE </field>
+		<field name="company_type">company</field>
+		<field name="supplier_rank">1</field>
+		<field name="is_shipping_line">1</field>
+	  </record>
+
+	<record id="shipping_line_14" model="res.partner">
+		<field name="name">U.A.S.C </field>
+		<field name="company_type">company</field>
+		<field name="supplier_rank">1</field>
+		<field name="is_shipping_line">1</field>
+	</record>
+
+	<record id="shipping_line_15" model="res.partner">
+		<field name="name">GULF AGENCY SERVICE </field>
+		<field name="company_type">company</field>
+		<field name="supplier_rank">1</field>
+		<field name="is_shipping_line">1</field>
+	</record>
+
+	<record id="shipping_line_16" model="res.partner">
+		<field name="name">Hapag-Lloyd ( HPL) </field>
+		<field name="company_type">company</field>
+		<field name="supplier_rank">1</field>
+		<field name="is_shipping_line">1</field>
+	</record>
+
+	<record id="shipping_line_17" model="res.partner">
+		<field name="name">SORAM INDUSTRY </field>
+		<field name="company_type">company</field>
+		<field name="supplier_rank">1</field>
+		<field name="is_shipping_line">1</field>
+	</record>
+
+	<record id="shipping_line_18" model="res.partner">
+		<field name="name">J.J. KHOTHARI ET CIE SARL </field>
+		<field name="company_type">company</field>
+		<field name="supplier_rank">1</field>
+		<field name="is_shipping_line">1</field>
+	</record>
+
+	<record id="shipping_line_19" model="res.partner">
+		<field name="name">MAG INTL LOGISTICS FZCO </field>
+		<field name="company_type">company</field>
+		<field name="supplier_rank">1</field>
+		<field name="is_shipping_line">1</field>
+	</record>
+
+	<record id="shipping_line_20" model="res.partner">
+		<field name="name">DJIBOUTI SHIPPING SERVICE </field>
+		<field name="company_type">company</field>
+		<field name="supplier_rank">1</field>
+		<field name="is_shipping_line">1</field>
+	</record>
+
+	<record id="shipping_line_21" model="res.partner">
+		<field name="name">TRANSIT MARILL </field>
+		<field name="company_type">company</field>
+		<field name="supplier_rank">1</field>
+		<field name="is_shipping_line">1</field>
+	<!-- <field name="supplier">1</field>
+	<field name="customer">FALSE</field>-->
+	</record>
+
+	<record id="shipping_line_22" model="res.partner">
+		<field name="name">MTS SHIPPING </field>
+		<field name="company_type">company</field>
+		<field name="supplier_rank">1</field>		
+		<field name="is_shipping_line">1</field>
+		
+		</record>
+
+		<!-- ATD Agrement records -->
+       
+       
+       <record id="agrement_atd" model="transitor.agrement">
+		<field name="name"> Agrement ATD </field>
+		<field name="transitor_id" ref="hatech_transit.res_partner_8"></field>
+		<field name="rate">177.5</field>		
+    </record>
+    	
+    <record id="agrement_line_1" model="transitor.agrement.line">		
+		<field name="agrement_id" ref="hatech_transit.agrement_atd"></field>
+		<field name="dossier_type">Import</field>
+		<field name="goods_type">Container</field>		
+		<field name="situation">With</field>
+		<field name="amount_20">50</field>
+		<field name="amount_40">70</field>					
+		<field name="rate">177.5</field>		
+    </record>
+   
+    <record id="agrement_line_2" model="transitor.agrement.line">		
+		<field name="agrement_id" ref="hatech_transit.agrement_atd"></field>
+		<field name="dossier_type">Import</field>
+		<field name="goods_type">Vehicule</field>		
+		<field name="amount">0.75</field>							
+		<field name="rate">177.5</field>		
+    </record>
+     
+
+              <!-- Transitor Operation Status -->
+       
+
+	<record id="transitor_operation_status_1" model="transitor.operation.status">
+		<field name="name">Vessel Not arrived</field>		
+	</record>
+    
+    <record id="transitor_operation_status_2" model="transitor.operation.status">
+		<field name="name">Having a problem</field>		
+	</record>
+
+    <record id="transitor_operation_status_3" model="transitor.operation.status">
+		<field name="name">Waiting truck list</field>
+	</record>
+	
+	<record id="transitor_operation_status_4" model="transitor.operation.status">
+		<field name="name">Under loading</field>		
+	</record>
+	
+	<record id="transitor_operation_status_5" model="transitor.operation.status">
+		<field name="name">End operation</field>		
+	</record>
+
+
+ </data>
+</odoo>

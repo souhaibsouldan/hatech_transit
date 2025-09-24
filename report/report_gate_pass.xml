@@ -1,0 +1,114 @@
+<?xml version="1.0" encoding="utf-8"?>
+<openerp>
+<data>
+<template id="hatech_transit.report_gate_pass">
+    <t t-call="web.html_container">
+    <t t-call="web.external_layout"> 
+    <t t-foreach="docs" t-as="o">
+  <div>
+      <div style="text-align:right">
+                        <p> Djibouti , le <span t-esc="time.strftime('%d/%m/%Y')"/> 
+                        </p>
+                    </div>
+      <h2 style="text-align:center; font-weight:bold">  FORMULAIRE DU TRANSIT TERRESTRE  </h2>
+<body>
+<t t-set="total_package" t-value="0" />
+<t t-set="total_netweight" t-value="0" />
+<t t-set="total_grossweight" t-value="0" />
+<t t-set="i" t-value="0" />
+<br/><br/><br/>
+    
+                    <table class="table table-condensed" style="border-collapse: collapse; border: none;" cellspacing="0">
+                        <tr  style="border: none;margin: 0px;padding: 0px;">
+                        <td style="border: none;margin: 0px;padding: 0px;"><strong> 1. Transitaire : </strong>HATECH TRANSIT</td>
+                        <td style="border: none;margin: 0px;padding: 0px;"><strong> 2. Place de déchargement : </strong> <span t-field="o.point_sortie"/></td>
+                       </tr>
+                   		<tr style="border: none;margin: 0px;padding: 0px;">
+                        <td style="border: none;margin: 0px;padding: 0px;"><strong> 3. Destination : </strong><span t-field="o.destination_goods"/></td>
+                         
+                        <td style="border: none;margin: 0px;padding: 0px;"><strong> 4. From Country : </strong><span t-field="o.dossiers_id.origine_goods"/></td>
+	                   </tr>
+	                   <tr style="border: none;margin: 0px;padding: 0px;">
+	                    <td style="border: none;margin: 0px;padding: 0px;"></td>
+                        <td style="border: none;margin: 0px;padding: 0px;"><strong> 5. NIF Code : </strong> <span t-field="o.code_nif"/></td>
+                        </tr>
+                        <tr style="border: none;margin: 0px;padding: 0px;">
+	                    <td style="border: none;margin: 0px;padding: 0px;"><strong> 6. Référence de Numéro de formulaire : </strong></td>
+                        </tr>
+                   
+                  </table><br/>
+				   Numéro de formulaire dans le cas,ou la marchandise est sur des différents camions n'arrivent pas en même temps.
+                   <br/><br/>
+				   <h3 style="text-align:center; font-weight:bold">  MARCHANDISES DETAIL  </h3>
+	<table class="table table-condensed">
+                    <tr>
+                        <th style="border-left:1px solid #dddddd; border:1px solid #dddddd; border-top:1px solid #dddddd; text-align:center"> Camion  </th>
+                        <th style="border-left:1px solid #dddddd; border:1px solid #dddddd; border-top:1px solid #dddddd; text-align:center"> Commodity code  </th>
+                        <th style="border-left:1px solid #dddddd; border:1px solid #dddddd; border-top:1px solid #dddddd; text-align:center"> Camion no. </th>
+                        <th style="border-left:1px solid #dddddd; border:1px solid #dddddd; border-top:1px solid #dddddd; text-align:center"> Package no. </th>
+                        <th style="border-left:1px solid #dddddd; border:1px solid #dddddd; border-top:1px solid #dddddd; text-align:center"> Net weight </th>
+						<th style="border-left:1px solid #dddddd; border:1px solid #dddddd; border-top:1px solid #dddddd; text-align:center"> Gross weight </th>
+						<th style="border-left:1px solid #dddddd; border:1px solid #dddddd; border-top:1px solid #dddddd; text-align:center"> Description </th>
+                    </tr>
+					<!-- <div>
+					</div> -->
+
+<tbody class="paiement_tbody">
+ <t t-foreach="o.line_ids" t-as="line">
+  <tr>
+    <td style="border-left:1px solid #dddddd; border:1px solid #dddddd; border-top:1px solid #dddddd; text-align:center"><span t-field="line.truck_number"/></td>
+    <td style="border-left:1px solid #dddddd; border-top:1px solid #dddddd; border:1px solid #dddddd; text-align:center"><span t-field="line.commodity"/></td>
+    <td style="border-left:1px solid #dddddd; border-top:1px solid #dddddd; border:1px solid #dddddd; text-align:center"><span t-field="line.truck_number"/></td>
+    <td style="border-left:1px solid #dddddd; border-top:1px solid #dddddd; border:1px solid #dddddd; text-align:center"><span t-field="line.numberofpackages"/></td>
+    <td style="border-left:1px solid #dddddd; border-top:1px solid #dddddd; border:1px solid #dddddd; text-align:center"><span t-field="line.poids"/></td>
+	<td style="border-left:1px solid #dddddd; border-top:1px solid #dddddd; border:1px solid #dddddd; text-align:center"><span t-field="line.gross_weight"/></td>
+    <td style="border-left:1px solid #dddddd; border-top:1px solid #dddddd; border:1px solid #dddddd; text-align:center"><span t-field="line.description"/></td>
+    <t t-set="i" t-value="i+1" />
+    <t t-set="total_package" t-value="total_package+line.numberofpackages" />
+	<t t-set="total_grossweight" t-value="total_grossweight+line.gross_weight" />
+	<t t-set="total_netweight" t-value="total_netweight+line.poids" />
+	
+  </tr>
+  </t>
+   <tr>
+   <td style="border-left:1px solid #dddddd; border-top:1px solid #dddddd; border:1px solid #dddddd; text-align:center">
+           Total  : <span t-esc="i"/> Camion
+   </td>
+   <td style="border-left:1px solid #dddddd; border-top:1px solid #dddddd; border:1px solid #dddddd; text-align:center">
+           
+   </td>
+ <td style="border-left:1px solid #dddddd; border-top:1px solid #dddddd; border:1px solid #dddddd; text-align:center">
+           
+   </td>
+   <td style="border-left:1px solid #dddddd; border-top:1px solid #dddddd; border:1px solid #dddddd; text-align:center">
+       <span t-esc="total_package"/> PAGS
+   </td>
+                            
+  <td style="border-left:1px solid #dddddd; border-top:1px solid #dddddd; border:1px solid #dddddd; text-align:center">
+         <span t-esc="total_netweight"/> KGS
+ </td>
+ <td style="border-left:1px solid #dddddd; border-top:1px solid #dddddd; border:1px solid #dddddd; text-align:center">
+         <span t-esc="total_grossweight"/> KGS
+ </td>
+       <td style="border-left:1px solid #dddddd; border-top:1px solid #dddddd; border:1px solid #dddddd; text-align:center">
+           
+   </td>                     
+                            
+  </tr>
+  
+</tbody>
+</table>
+
+
+
+</body>
+<br/><br/><br/>
+
+<h6 style="text-align:center; font-weight:bold">  <strong>LA DIRECTION : ..........................</strong>  </h6>
+</div>
+  </t>
+ </t>
+ </t>
+</template>
+</data>
+</openerp>

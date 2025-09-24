@@ -1,0 +1,151 @@
+<?xml version="1.0" encoding="utf-8"?>
+<openerp>
+<data>
+<template id="hatech_transit.report_application">
+    <t t-call="web.html_container">
+    <t t-call="web.external_layout"> 
+    <t t-foreach="docs" t-as="o">
+      <div>
+<div style="text-align:right">
+                        <p>Djibouti , le
+                            <span t-esc="time.strftime('%d-%m-%Y %H:%M:%S')"/> 
+                        </p>
+                    </div>
+      <h1 style="text-align:center; font-weight:bold"> Application Report </h1><br/><br/>
+<body>
+<t t-set="total_package" t-value="0" />
+<t t-set="total_netweight" t-value="0" />
+<t t-set="total_grossweight" t-value="0" />
+<t t-set="i" t-value="0" />
+<br/>
+
+    <table class="table table-condensed" style="border-collapse: collapse; border: none;" cellspacing="0">
+                        <tr  style="border: none;margin: 0px;padding: 0px;">
+                        	<td style="height:2em;border: none;margin: 0px;padding: 0px;"><h2><strong> Assigned No of Agent // Declarant : </strong>DJ077</h2></td>
+                        	<td style="border: none;margin: 0px;padding: 0px;"><h2><strong> T Number : </strong><span t-field="o.dossiers_id.t_number"/></h2></td>                         
+                        </tr>
+                   		<tr style="border: none;margin: 0px;padding: 0px;">
+                        	<td style="border: none;margin: 0px;padding: 0px;"><h2><strong> Voyage N° : </strong><span t-field="o.numero_voyage"/> </h2></td>
+	                   		<td style="border: none;margin: 0px;padding: 0px;"><h2><strong> B/L  N° : </strong><span t-field="o.bill_ofloading"/></h2></td>
+                        	
+	                   </tr>
+	                   <tr style="border: none;margin: 0px;padding: 0px;">
+	                    	<td style="border: none;margin: 0px;padding: 0px;"><h2><strong> Importer Name  : </strong><span t-field="o.dossiers_id.consignee.name"/></h2></td>
+                        	<td style="border: none;margin: 0px;padding: 0px;"><h2><strong> TIN  N° : </strong><span t-field="o.dossiers_id.tin_number"/></h2></td>
+                        	
+                        </tr>
+                        <tr style="border: none;margin: 0px;padding: 0px;">
+	                    	<td style="border: none;margin: 0px;padding: 0px;"><h2><strong> Declaration N° : </strong><span t-field="o.dossiers_id.c_number"/></h2></td>
+                        	<td style="border: none;margin: 0px;padding: 0px;"><h2><strong> Clearance Office : </strong><span t-field="o.clearence_office"/></h2></td>                        
+                        </tr>
+                        <tr style="border: none;margin: 0px;padding: 0px;">
+	                    	<td style="border: none;margin: 0px;padding: 0px;"><h2><strong> Final Destination : </strong><span t-field="o.destination_goods"/> </h2></td>
+                        	<td style="border: none;margin: 0px;padding: 0px;"><h2><strong> Frontier Office  : </strong><span t-field="o.frontier_office"/> </h2></td>                        
+                        </tr>
+                   		<tr style="border: none;margin: 0px;padding: 0px;">
+                   				<td style="height:2em;border: none;margin: 0px;padding: 0px;"><h2><strong> Date : </strong><span t-field="o.application_date"/></h2></td>
+                       
+                   		</tr>
+                  </table>
+                  <br/>
+                 
+                <br/>
+<table border="2"  cellspacing="0" bordercolor="#000000" class="table table-condensed" style="border-collapse: collapse;">
+      <tr style="border-left:2px solid black; border:2px solid black; border-top:2px solid black; text-align:center">
+         <td style="border-left:1px solid black; border:1px solid black; border-top:1px solid black; text-align:center;font-size: 18px"> Truck plate N° </td>
+         <td t-if="o.dossiers_id.situation=='With'" style="border-left:1px solid black; border-top:1px solid black; border:1px solid black; text-align:center;font-size: 18px">Container N° </td>
+         <td t-if="o.dossiers_id.situation=='With'" style="border-left:1px solid black; border-top:1px solid black; border:1px solid black; text-align:center;font-size: 18px">Seal N° </td>
+         <td t-if="o.dossiers_id.situation !='With'" style="border-left:1px solid black; border-top:1px solid black; border:1px solid black; text-align:center;font-size: 18px">Package N° </td>
+      <td t-if="o.dossiers_id.situation !='With'" style="border-left:1px solid black; border-top:1px solid black; border:1px solid black; text-align:center;font-size: 18px">Type </td>
+         <td style="border-left:1px solid black; border-top:1px solid black; border:1px solid black; text-align:center;font-size: 18px">Gross Weight </td>
+         <td style="border-left:1px solid black; border-top:1px solid black; border:1px solid black; text-align:center;font-size: 18px">Driver Name </td>
+         <td style="border-left:1px solid black; border-top:1px solid black; border:1px solid black; text-align:center;font-size: 18px">Driver Phone </td>
+         <td style="border-left:1px solid black; border-top:1px solid black; border:1px solid black; text-align:center;font-size: 18px">Transport Name </td>
+         <td style="border-left:1px solid black; border-top:1px solid black; border:1px solid black; text-align:center;font-size: 18px">Good Description </td>
+       
+     </tr>
+ 
+<tbody class="paiement_tbody">
+ <t t-foreach="o.line_ids" t-as="line">
+  <tr style="border-left:2px solid black; border:2px solid black; border-top:2px solid black; text-align:center">
+    <td style="border-left:1px solid black; border:1px solid black; border-top:1px solid black; text-align:center"><span t-field="line.truck_number"/></td>
+    <td t-if="o.dossiers_id.situation=='With'" style="border-left:1px solid black; border-top:1px solid black; border:1px solid black; text-align:center"><span t-field="line.goods_id.container_number"/></td>
+    <td t-if="o.dossiers_id.situation=='With'" style="border-left:1px solid black; border-top:1px solid black; border:1px solid black; text-align:center"><span t-field="line.goods_id.numero_seal"/></td>
+    <td t-if="o.dossiers_id.situation !='With'" style="border-left:1px solid black; border-top:1px solid black; border:1px solid black; text-align:center"><span t-field="line.numberofpackages"/></td>
+   	<td t-if="o.dossiers_id.situation !='With'" style="border-left:1px solid black; border-top:1px solid black; border:1px solid black; text-align:center"><span t-field="line.unite_type"/></td>
+    <td style="border-left:1px solid black; border-top:1px solid black; border:1px solid black; text-align:center"><span t-field="line.goods_id.poids"/></td>
+    <td style="border-left:1px solid black; border-top:1px solid black; border:1px solid black; text-align:center"><span t-field="line.driver"/></td>
+    <td style="border-left:1px solid black; border-top:1px solid black; border:1px solid black; text-align:center"><span t-field="line.driver.phone"/></td>
+ <td style="border-left:1px solid black; border-top:1px solid black; border:1px solid black; text-align:center"><span t-field="line.transporter_id.name"/></td>
+    <td style="border-left:1px solid black; border-top:1px solid black; border:1px solid black; text-align:center"><span t-field="line.description"/></td>
+    <t t-set="i" t-value="i+1" />
+    <t t-set="total_package" t-value="total_package+line.numberofpackages" />
+	<t t-set="total_netweight" t-value="total_netweight+line.goods_id.poids" />
+  </tr>
+ </t>
+  <tr style="border-left:2px solid black; border:2px solid black; border-top:2px solid black; text-align:center">
+   <td style="border-left:1px solid black; border-top:1px solid black; border:1px solid black; text-align:center">
+         <strong>  Total  <span t-esc="len( o.line_ids)"/> Trucks</strong>
+   </td>
+ <td t-if="o.goods_id.container_size == '20P'" style="border-left:1px solid black; border-top:1px solid black; border:1px solid black; text-align:center">
+    <strong>     * 20  </strong>
+ </td>
+ <td t-if="o.goods_id.container_size == '40P'" style="border-left:1px solid black; border-top:1px solid black; border:1px solid black; text-align:center">
+   <strong>     * 40  </strong>
+ </td>
+   <td t-if="o.dossiers_id.situation !='With'" style="border-left:1px solid black; border-top:1px solid black; border:1px solid black; text-align:center">
+     <strong>  <span t-esc="total_package"/>  </strong>
+   </td>
+ 
+<td t-if="o.dossiers_id.situation !='With'" style="border-left:1px solid black; border-top:1px solid black; border:1px solid black; text-align:center">
+        
+ </td>
+
+  <td style="border-left:1px solid black; border-top:1px solid black; border:1px solid black; text-align:center">
+     <strong>     <span t-esc="total_netweight"/> KGS  </strong>
+ </td>  
+
+
+ <td style="border-left:1px solid black; border-top:1px solid black; border:1px solid black; text-align:center">
+         
+ </td>
+ <td style="border-left:1px solid black; border-top:1px solid black; border:1px solid black; text-align:center">
+        
+ </td>
+ <td style="border-left:1px solid black; border-top:1px solid black; border:1px solid black; text-align:center">
+        
+ </td>
+<td style="border-left:1px solid black; border-top:1px solid black; border:1px solid black; text-align:center">
+        
+ </td>
+
+ </tr>
+
+ <tr>
+</tr>
+</tbody>
+
+
+<tr>
+
+       
+</tr>
+
+
+</table>
+
+<br/><br/><br/><br/><br/><br/><br/><br/><br/><br/><br/><br/>
+           <div class="row">
+                <br/> 
+                 <div style="font-size: 28px; text-align:center" class="col-xs-6 col-md-6"> <strong>  Customs Inspector Name : ............... </strong></div>
+                 <div style="font-size: 28px; text-align:center" class="col-xs-6 col-md-6"><strong> Signature  : ............... </strong></div>
+            </div>
+            
+</body>
+</div>
+</t>
+  </t>
+</t>
+</template>
+</data>
+</openerp>

@@ -1,0 +1,150 @@
+<?xml version="1.0" encoding="utf-8"?>
+<openerp>
+<data>
+<template id="hatech_transit.report_loading">
+<br/>
+<br/>
+<br/>
+   <t t-call="web.html_container">
+    <t t-call="web.external_layout">   
+     <t t-foreach="docs" t-as="o">
+
+     <div class="page" style="font-family: Arial, sans-serif;">
+                <!-- En-tête -->
+                <div class="row text-center" style="margin-bottom: 5px; border: 1px solid #000;">
+                    <div class="col-12 p-2">
+                        <strong>BL NO: <span t-field="o.dossiers_id.name"/></strong>
+                    </div>
+                </div>
+                
+                <div class="row text-center" style="margin-bottom: 5px; border: 1px solid #000;">
+                    <div class="col-12 p-2">
+                        <strong>CUSTOMER NAME: <span t-field="o.dossiers_id.transitor_id.name"/></strong>
+                        <!-- Titre du rapport <span t-field="o.partner_id.name"/>-->
+                    </div>
+                </div>
+                
+                <!-- Titre du rapport -->
+                <div class="row" style="margin-bottom: 5px;">
+                    <div class="col-6 p-2" style="border: 1px solid #000;">
+                        <strong/>
+                    </div>
+                    <div class="col-6 p-2 text-center" style="border: 1px solid #000;">
+                        <strong>LOADING REPORT</strong>
+                    </div>
+                </div>
+                
+                <div class="row" style="margin-bottom: 5px;">
+                    <div class="col-3 p-2" style="border: 1px solid #000;">
+                        <strong>Commodity : <span t-field="o.dossiers_id.description"/></strong>
+                    </div>
+                    <div class="col-3 p-2" style="border: 1px solid #000;">
+                        <strong>COILS : <span t-field="o.dossiers_id.number_package"/></strong>
+                    </div>
+                    <div class="col-1 p-2" style="border: 1px solid #000;">
+                        <strong>TWB</strong>
+                    </div>
+                    <div class="col-4 p-2" style="border: 1px solid #000;">
+                        <strong></strong>
+                    </div>
+                    <div class="col-1 p-2" style="border: 1px solid #000;">
+                        <strong/>
+                    </div>
+                </div>
+                
+                <!-- En-têtes du tableau -->
+                <div class="row text-center" style="margin-bottom: 0px;">
+                    <div class="col-1 p-2" style="border: 1px solid #000;"><strong>Sr no</strong></div>
+                    <div class="col-2 p-2" style="border: 1px solid #000;"><strong>Waybill no</strong></div>
+                    <div class="col-1 p-2" style="border: 1px solid #000;">
+                        <strong>Truck no.</strong>
+                    </div>
+                    <div class="col-2 p-2" style="border: 1px solid #000;"><strong>Trailer no.</strong></div>
+                    <div class="col-1 p-2" style="border: 1px solid #000;"><strong>Pieces</strong></div>
+                    <div class="col-2 p-2" style="border: 1px solid #000;"><strong>Weight KGS</strong></div>
+                    <div class="col-2 p-2" style="border: 1px solid #000;"><strong>Transporter</strong></div>
+                    <div class="col-1 p-2" style="border: 1px solid #000;"><strong>Date</strong></div>
+                </div>
+                
+                <!-- Lignes du tableau -->
+                <t t-set="total_pieces" t-value="0"/>
+                <t t-set="total_weight" t-value="0"/>
+                <t t-set="i" t-value="0"/>
+                
+                <t t-foreach="o.line_ids" t-as="line">
+                    <t t-set="i" t-value="i + 1"/>
+                    <div class="row text-center" style="margin-bottom: 0px;">
+                        <div class="col-1 p-2" style="border: 1px solid #000;">
+                            <span t-esc="i"/>
+                        </div>
+                        <div class="col-2 p-2" style="border: 1px solid #000;">
+                            <span t-field="o.name"/>
+                        </div>
+                        <div class="col-1 p-2" style="border: 1px solid #000;">
+                            <span t-field="line.truck_number"/>
+                        </div>
+                        <div class="col-2 p-2" style="border: 1px solid #000;">
+                           
+                            <!-- Titre du rapport <span t-field="line.trailer_no"/> -->
+                        </div>
+                        <div class="col-1 p-2" style="border: 1px solid #000;">
+                            <span t-field="line.numberofpackages"/>
+                            <t t-set="total_pieces" t-value="total_pieces + line.numberofpackages"/>
+                            <!-- Titre du rapport  <t t-set="total_weight" t-value="total_weight + o.dossiers_id"/> -->
+                        </div>
+                        <div class="col-2 p-2" style="border: 1px solid #000;">
+                           
+                        <t t-foreach="o.dossiers_id.containers_ids" t-as="container">
+                                <div>
+                                    <span t-field="container.poids"/> kg
+                                </div>
+                        </t>
+                           
+                        </div>
+                        <div class="col-2 p-2" style="border: 1px solid #000;">
+                           
+                            <span t-field="line.transporter_id.name"/>
+                        </div>
+                        <div class="col-1 p-2" style="border: 1px solid #000;">
+                           
+                                    <span t-field="o.application_date"/>
+                        </div>
+                    </div>
+                </t>
+                
+                <!-- Totaux -->
+                <div class="row text-center" style="margin-bottom: 0px;">
+                    <div class="col-6 p-2" style="border: 1px solid #000;"><strong>TOTAL PIECES LOADED</strong></div>
+                    <div class="col-1 p-2" style="border: 1px solid #000;"><strong><span t-esc="total_pieces"/></strong></div>
+                    <div class="col-2 p-2" style="border: 1px solid #000;"><strong><span t-esc="total_weight"/></strong></div>
+                </div>
+                
+                <div class="row text-center" style="margin-bottom: 0px;">
+                    <div class="col-6 p-2" style="border: 1px solid #000;"><strong>TOTAL TO BE LOADED</strong></div>
+                    <div class="col-1 p-2" style="border: 1px solid #000;"><strong/></div><!-- Titre du rapport <span t-field="o.total_to_be_loaded_pieces"/>-->
+                    <div class="col-2 p-2" style="border: 1px solid #000;"><strong/></div><!-- Titre du rapport<span t-field="o.total_to_be_loaded_weight"/> -->
+                </div>
+                
+                <div class="row text-center" style="margin-bottom: 0px;">
+                    <div class="col-6 p-2" style="border: 1px solid #000;"><strong>BALANCE</strong></div>
+                    <div class="col-1 p-2" style="border: 1px solid #000;">
+                        <strong/><!-- Titre du rapport <span t-esc="o.total_to_be_loaded_pieces - total_pieces"/>-->
+                    </div>
+                    <div class="col-2 p-2" style="border: 1px solid #000;">
+                        <strong/><!-- Titre du rapport<span t-esc="o.total_to_be_loaded_weight - total_weight"/> -->
+                    </div>
+                </div>
+                
+                <!-- Signature -->
+               
+            </div>
+                </t>
+    </t>
+   </t>
+
+
+</template>
+
+
+</data>
+</openerp>

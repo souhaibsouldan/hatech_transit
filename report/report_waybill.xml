@@ -1,0 +1,67 @@
+<?xml version="1.0" encoding="utf-8"?>
+<openerp>
+<data>
+<template id="hatech_transit.report_waybill">
+<t t-foreach="docs" t-as="app">
+ <t t-foreach="app.line_ids" t-as="o">
+  <t t-call="web.html_container">
+    <t t-call="web.external_layout">
+      <div>
+      <div style="text-align:right; font-size: 18px">
+                        <p>Djibouti , le
+                            <span t-esc="time.strftime('%d-%m-%Y %H:%M:%S')"/> 
+                        </p>
+                    </div>
+ 
+       <h2 style="text-align:center; font-weight:bold"> WAYBILL No  <span t-field="o.name"/></h2>
+<body>
+<table class="table table-condensed"><br/>
+
+                   <tr>
+                        <th rowspan="2" style="border-left:1px solid #dddddd; border-top:1px solid #dddddd; border:1px solid #dddddd; text-align:left ; font-size: 19px;">To Messers :<span t-field="app.client"/> </th>
+                        <th colspan="2" style="border-left:1px solid #dddddd; border-top:1px solid #dddddd; border:1px solid #dddddd; text-align:left; font-size: 19px">Contact : <span t-field="o.contact"/></th>
+                    </tr>
+                    <tr>
+                        <th colspan="2" style="border-left:1px solid #dddddd; border-top:1px solid #dddddd; border:1px solid #dddddd; text-align:left; font-size: 19px;">Dispatched Goods : <span t-field="o.description"/> </th>
+                     </tr>
+                     <tr>
+                        <th style="border-left:1px solid #dddddd; border-top:1px solid #dddddd; border:1px solid #dddddd; text-align:left; font-size: 19px;">No of Package : <span t-field="o.numberofpackages"/> </th>
+                        <th style="border-left:1px solid #dddddd; border-top:1px solid #dddddd; border:1px solid #dddddd; text-align:left; font-size: 19px;">Container : <span t-field="o.goods_id.container_number"/> </th>
+                        <th style="border-right:1px solid #dddddd; border-top:1px solid #dddddd; border:1px solid #dddddd; text-align:left; font-size: 19px;">Gross Weight : <span t-field="o.poids"/> </th>
+                     </tr>
+                     <tr>
+                        <th style="border-right:1px solid #dddddd; border-top:1px solid #dddddd; border:1px solid #dddddd; text-align:left; font-size: 19px;">Vessel Name: <span t-field="o.dossier_id.vessel"/> </th>
+                        <th style="border-right:1px solid #dddddd; border-top:1px solid #dddddd; border:1px solid #dddddd; text-align:left; font-size: 19px;">Seal No : <span t-field="o.goods_id.numero_seal"/> </th>
+                        <th style="border-right:1px solid #dddddd; border-top:1px solid #dddddd; border:1px solid #dddddd; text-align:left; font-size: 19px;">Mark :  <span t-field="o.mark"/></th>
+                      </tr>
+                      <tr>
+                        <th style="border-right:1px solid #dddddd; border-top:1px solid #dddddd; border:1px solid #dddddd; text-align:left; font-size: 19px;">Truck No : <span t-field="o.truck_number"/> </th>
+                        <th style="border-right:1px solid #dddddd; border-top:1px solid #dddddd; border:1px solid #dddddd; text-align:left; font-size: 19px;">Trucks Capacity : <span t-field="o.truck_capacity"/>  Tons</th>
+                        <th style="border-right:1px solid #dddddd; border-top:1px solid #dddddd; border:1px solid #dddddd; text-align:left; font-size: 19px;">Destination : <span t-field="app.destination_goods"/> </th>
+                      </tr>
+                      <tr>
+                        <th style="border-right:1px solid #dddddd; border-top:1px solid #dddddd; border:1px solid #dddddd; text-align:left; font-size: 19px;">
+                        <p>Transport Co : <span t-field="o.transporter"/> </p>
+                        <p>Driver's Name : <span t-field="o.driver"/> </p>
+                        <p>I will deliver The cargo fully and without loss or damage to consigne</p>
+                        </th>
+                        <th colspan="2" style="border-right:1px solid #dddddd; border-top:1px solid #dddddd; border:1px solid #dddddd; text-align:left; font-size: 19px;">Representative Name &amp; Signature :</th>
+                      </tr>
+                      <tr>
+                        <th colspan="3" style="border-right:1px solid #dddddd; border-top:1px solid #dddddd; border:1px solid #dddddd; text-align:left; font-size: 19px;">
+                        <p> Remarks : <span t-field="o.remark"/></p>
+                        <p>Receiver Name :</p>
+                        <p>Receiver's Signature : .................................       Date :  <span t-esc="o.operation_date"/> &#032; &#032; &#032; &#032; &#032;Stamp : ............................  </p>
+                        </th>
+                      </tr>
+</table>
+</body>
+
+</div>
+  </t>
+</t>
+</t>
+</t>
+</template>
+</data>
+</openerp>

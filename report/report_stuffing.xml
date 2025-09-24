@@ -1,0 +1,75 @@
+<?xml version="1.0" encoding="utf-8"?>
+<openerp>
+<data>
+<template id="hatech_transit.report_stuffing">
+    <t t-call="web.html_container">
+    <t t-call="web.external_layout"> 
+      <div>
+	  <br/><br/><br/><br/><br/><br/>
+      <div style="text-align:right">
+                        <p> Djibouti , le <span t-esc="time.strftime('%d-%m-%Y %H:%M:%S')"/> 
+                        </p>
+                    </div>
+      <h2 style="text-align:center; font-weight:bold"> STUFFING REPORT </h2>
+<body>
+<table class="table table-condensed" style="border-collapse: collapse;"><br/><br/><br/>
+
+    <t t-foreach="docs" t-as="o">
+                    <div class="row">
+                        <div style="text-align:right"><strong>AUTHORIZED SIGNATURE</strong></div>
+                        <div><strong> SHIPPER NAME : </strong><span t-field="o.transitor_id"/> </div>
+                        <div><strong> FORWARDING AGENT : </strong> HATECH TARNSIT</div>                
+                                     
+                   
+                   
+                        <div><strong>VESSEL : </strong><span t-field="o.dossiers_id.vessel"/></div>
+                        <div><strong>VOYAGE : </strong><span t-field="o.dossiers_id.numero_voyage"/></div>
+                   
+                   </div>
+                   <br/><br/><br/>
+                    <tr>
+						<th style="border-left:1px solid #dddddd; border:1px solid #dddddd; border-top:1px solid #dddddd; text-align:left;font-size: 18px"> No </th>
+						<th style="border-left:1px solid #dddddd; border:1px solid #dddddd; border-top:1px solid #dddddd; text-align:left;font-size: 18px"> Booking Number</th>
+						<th style="border-left:1px solid #dddddd; border:1px solid #dddddd; border-top:1px solid #dddddd; text-align:left;font-size: 18px"> Cargo Place of Receipt </th>
+                        <th style="border-left:1px solid #dddddd; border:1px solid #dddddd; border-top:1px solid #dddddd; text-align:left;font-size: 18px"> Container Number</th>
+                        <th style="border-left:1px solid #dddddd; border:1px solid #dddddd; border-top:1px solid #dddddd; text-align:left;font-size: 18px"> Seal Number </th>                        
+                        <th style="border-left:1px solid #dddddd; border:1px solid #dddddd; border-top:1px solid #dddddd; text-align:left;font-size: 18px"> VGM weight (kg) </th>
+                        <th style="border-left:1px solid #dddddd; border:1px solid #dddddd; border-top:1px solid #dddddd; text-align:left;font-size: 18px"> VGM Certificate Number</th>
+						<th style="border-left:1px solid #dddddd; border:1px solid #dddddd; border-top:1px solid #dddddd; text-align:left;font-size: 18px"> Stuffing Date </th>
+						<th style="border-left:1px solid #dddddd; border:1px solid #dddddd; border-top:1px solid #dddddd; text-align:left;font-size: 18px"> Comments</th>
+                    </tr>
+					<div>
+					</div>
+<t t-set="i" t-value="0" />
+<tbody class="paiement_tbody">
+ <t t-foreach="docs" t-as="line">
+  <tr>
+	<td style="border-left:1px solid #dddddd; border:1px solid #dddddd; border-top:1px solid #dddddd; text-align:center"><t t-esc="i" /></td>
+	<td style="border-left:1px solid #dddddd; border:1px solid #dddddd; border-top:1px solid #dddddd; text-align:center"><span t-field="line.numero_booking"/></td>
+	<td style="border-left:1px solid #dddddd; border:1px solid #dddddd; border-top:1px solid #dddddd; text-align:center">DJIBOUTI</td>
+    <td style="border-left:1px solid #dddddd; border:1px solid #dddddd; border-top:1px solid #dddddd; text-align:center"><span t-field="line.container_number"/></td>
+    <td style="border-left:1px solid #dddddd; border-top:1px solid #dddddd; border:1px solid #dddddd; text-align:center"><span t-field="line.numero_seal"/></td>
+    <td style="border-left:1px solid #dddddd; border-top:1px solid #dddddd; border:1px solid #dddddd; text-align:center"><span t-field="line.poids"/></td>
+    <td style="border-left:1px solid #dddddd; border-top:1px solid #dddddd; border:1px solid #dddddd; text-align:center"><span t-field="line.certification"/></td>
+	<td style="border-left:1px solid #dddddd; border-top:1px solid #dddddd; border:1px solid #dddddd; text-align:center"><span t-field="line.stuffing_date"/></td>
+    <td style="border-left:1px solid #dddddd; border-top:1px solid #dddddd; border:1px solid #dddddd; text-align:center"><span t-field="line.description"/></td>
+  	<t t-set="i" t-value="i+1" />
+  </tr>
+  
+  </t>
+ 
+</tbody>
+</t>
+</table>
+</body>
+<br/><br/><br/>
+<div class="row">
+              
+               <div class="col-xs-6 col-md-6"><strong> Stamp : ..........................</strong></div>
+</div>
+</div>
+  </t>
+   </t>
+</template>
+</data>
+</openerp>

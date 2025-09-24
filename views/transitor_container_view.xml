@@ -1,0 +1,152 @@
+<?xml version='1.0' encoding='utf-8'?>
+<odoo>
+
+############################################# Goods ##########################################################""
+      
+        <record id="view_container_form" model="ir.ui.view">
+            <field name="name">transitor.container.form.view</field>
+            <field name="model">transitor.container</field>
+            <field name="arch" type="xml">
+                <form string="Transitor.container.form">
+                       
+                                   <sheet>
+                                    <!-- <h1>
+                                        <label string="File Information " />
+                                    </h1> -->
+                                    <group colspan="2" col="2">
+                                        <group>
+                                             <field name="transitor_id"/>
+                                             <field name="dossiers_id" string="N° Dossier"> </field>
+                                        </group>
+                                        <group>
+                                             <field name="goods_type"/>
+                                             <field name="destination_goods"> </field>
+                                        </group>                                         
+                                            
+                                    </group>
+                                    <group string="General Informations" colspan="2" col="2">
+                                        <group>
+                                                  <field name="container_size" invisible="goods_type != 'Container'"> </field> 
+                                                  <field name="container_number" string="Container Number" invisible="goods_type != 'Container'"> </field>
+                                        </group> 
+                                        <group>
+                                                  <field name="type_vehicule" invisible="goods_type != 'Vehicule'"> </field> 
+                                                  <field name="container_number" string="Chassis Number" invisible="goods_type != 'Vehicule'"> </field> 
+                                        </group>
+                                         <group>
+                                                  <field name="container_inside" invisible="goods_type != 'Container'"> </field> 
+                                                  <field name="container_typ" invisible="goods_type != 'Container'"> </field>
+                                        </group>
+                                       
+                                        <group>
+                                                  <field name="numero_seal"> </field>                                                   
+                                                  <field name="numberofpackages"> </field> 
+                                        </group>
+                                       
+                                        <group>
+                                                  <field name="unite_type"> </field> 
+                                                  <field name="quantity"> </field> 
+                                        </group>
+                                        <group>
+                                                  <field name="poids"> </field> 
+                                                  <field name="volume"> </field> 
+                                        </group>
+                                        <group>
+                                                  <field name="description"> </field> 
+                                                  <field name="certification"> </field> 
+                                        </group>
+                                        <group>
+                                                  <field name="stuffing_date"> </field> 
+                                                  <field name="numero_booking"> </field> 
+                                        </group>          
+                                    </group>                                    
+                                       
+                                    <notebook colspan="6">
+                                                                               
+                                        <page string="Operations">
+	                                        
+                                             <field name="operations_ids" colspan="4" nolabel="1" widget="one2many_list">
+                                                       <list>
+													              <field name="line_type"> </field>  
+													              <field name="name"> </field>
+													              <field name="driver"> </field>												              
+													              <field name="truck_number"> </field>
+													              <field name="operation_date"> </field>
+													              <field name="numberofpackages"/> 
+													              <field name="quantity"> </field>
+													              <field name="description"> </field>
+													                       
+													    </list>
+													 
+											 </field>
+                                        </page>
+                                       
+
+                                       
+                                    </notebook>
+                        </sheet>
+                 
+                </form>
+            </field>
+        </record>
+        <record id="view_container_tree" model="ir.ui.view">
+            <field name="name">transitor.container.list</field>
+            <field name="model">transitor.container</field>
+            <field name="type">list</field>
+            <field name="arch" type="xml">
+                <list editable="top" create="0" multi_edit="1" string="Marchandises">
+                    <field name="dossiers_id" readonly="1" required="1"/>
+                    <field name="container_number" required="1" string="Container N°" readonly="1"/> 
+                    <field name="invoiced_date"/>                   
+                    <field name="numero_truck"/>
+                    <field name="arrived_date"/>
+                    <field name="transfert_date"/>                    
+                    <field name="empty_report_date"/>
+                    <field name="return_date"/>
+                    <field name="numero_empty_truck"/>
+                    <!-- field name='invoiced'/-->                    
+               </list>
+            </field>
+        </record>
+
+    <record id="transitor_action_form_container" model="ir.actions.act_window">
+        <field name="name">Marchandises</field>
+        <field name="type">ir.actions.act_window</field>
+        <field name="res_model">transitor.container</field>
+        <field name="type">form</field>
+        <field name="view_mode">list,form</field>
+        <field name="view_id" ref="view_container_tree"/>
+    </record>
+    
+    <record id="transitor_action_tree_container" model="ir.actions.act_window">
+	    <field name="name">Transport Managment</field>  	
+	    <field name="type">ir.actions.act_window</field>
+	    <field name="res_model">transitor.container</field>
+	    <!--<field name="type">form</field>-->
+	    <field name="view_mode">list,form,kanban,pivot,graph</field>
+	    <field name="view_id" ref="view_container_tree"/>	    
+	</record>
+	
+	<record id="view_container_filter" model="ir.ui.view">
+	    <field name="name">transitor.container.select</field>
+	    <field name="model">transitor.container</field>
+	    <field name="arch" type="xml">
+	        <search string="Search Goods">
+	            <field name="dossiers_id"/>
+	            <field name="unite_type" string="Type"/>
+	            <field name="container_number" string="Number"/>
+	            <filter name="invoiced_date" date="invoiced_date"/>
+	            <!-- filter name="numero_truck"/-->
+	            
+	            <filter string="File" icon="terp-partner" name="dossiers_id" context="{'group_by':'dossiers_id'}"/>
+                <filter string="Invoice date" icon="terp-partner" name="invoiced_date" context="{'group_by':'invoiced_date'}"/>
+                <filter string="Truck N°" icon="terp-partner" name="numero_truck" context="{'group_by':'numero_truck'}"/>
+                        
+	       </search>
+	    </field>
+	</record>
+
+    <menuitem id="transitor_container_liste" action="transitor_action_tree_container" parent="menu_transit_root" sequence="2"/>
+
+
+</odoo>

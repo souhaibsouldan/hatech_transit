@@ -1,0 +1,57 @@
+<?xml version="1.0" encoding="utf-8"?>
+<openerp>
+<data>
+<template id="hatech_transit.report_daily_atd">
+    <t t-call="web.html_container">
+    <t t-call="web.external_layout"> 
+      <div class="page">
+      <h2 style="text-align:center; font-weight: bold;">
+        Import Daily Report
+      </h2>
+      <table class="table table-bordered" style="width: 100%; border: 1px solid black; font-size: 12px;">
+        <thead style="background-color: #00264d; color: white;">
+          <tr>
+            <th rowspan="2">Sr#</th>
+            <th rowspan="2">Docs received<br/>Date</th>
+            <th rowspan="2">MTI/Ops</th>
+            <th rowspan="2">BL#</th>
+            <th colspan="2">Ctrn#</th>
+            <th rowspan="2">Vsl arrival date#</th>
+            <th rowspan="2">Shipping<br/>agent#</th>
+            <th rowspan="2">Description<br/>cargo</th>
+            <th rowspan="2">Qty#</th>
+            <th rowspan="2">Free<br/>Days</th>
+            <th rowspan="2">Priority</th>
+            <th rowspan="2">Discharge<br/>Location</th>
+            <th rowspan="2">Status#</th>
+          </tr>
+          <tr>
+            <th>20'</th>
+            <th>40'</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr t-foreach="docs" t-as="doc" t-foreach-index="index">
+            <td><t t-esc="(index or 0) + 1"/></td>
+            <td><t t-esc="doc.received_date"/></td>
+            <td><t t-esc="doc.name"/></td>
+            <td><t t-esc="doc.reference_dossier"/></td>
+            <td><t t-esc="doc.container_20"/></td>
+            <td><t t-esc="doc.container_40"/></td>
+            <td><t t-esc="doc.date_arrivee"/></td>
+            <td><t t-esc="doc.shippingline_id.name"/></td>
+            <td><t t-esc="doc.description"/></td>
+            <td></td>
+            <td></td>
+            <td></td>
+            <td></td>
+            <td></td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+  </t>
+</t>
+</template>
+</data>
+</openerp>

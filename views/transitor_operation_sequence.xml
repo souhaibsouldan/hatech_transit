@@ -1,0 +1,45 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<openerp>
+
+        <!-- Sequences for numero_dossier -->
+<!--         <record id="seq_type_numero_dossier" model="ir.sequence.type">
+            <field name="name">Numero de dossier</field>
+            <field name="code">transitor_files.name</field>
+        </record> -->
+
+        <record id="seq_atd_operation" model="ir.sequence">
+            <field name="name">Numero de dossier</field>
+            <field name="code">transitor_files.name</field>
+            <field name="active">True</field>
+            <field name="implementation">no_gap</field>
+            <field name="suffix">/%(y)s</field>
+            <field name="padding">4</field>
+            <field name="number_increment">1</field>
+            <field name="number_next_actual">1</field>
+
+        </record>
+        
+        <record id="seq_transitor_operation" model="ir.sequence">
+            <field name="name">Numero Operation</field>
+            <field name="code">transitor_application.name</field>
+            <field name="active">True</field>
+            <field name="implementation">no_gap</field>
+            <field name="prefix">OP-%(y)s</field>
+            <field name="padding">3</field>
+            <field name="number_increment">1</field>
+            <field name="number_next_actual">1</field>
+        </record>
+        
+        <record id="seq_transitor_operation_line" model="ir.sequence">
+            <field name="name">Operation Line</field>
+            <field name="code">transitor_application_line.name</field>
+            <field name="active">True</field>
+            <field name="implementation">no_gap</field>
+            <field name="prefix">L-%(y)s</field>
+            <field name="padding">3</field>
+            <field name="number_increment">1</field>
+            <field name="number_next_actual">1</field>
+        </record>
+
+
+</openerp>

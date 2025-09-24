@@ -1,0 +1,154 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+            <!--<report id="report_job_description_action" model="transitor.files"
+            string="Job description " 
+            report_type="qweb-pdf"
+            name="hatech_transit.report_job_description" 
+            file="hatech_transit.report_job_description"
+            attachment="False" />-->
+            
+              <record id="report_job_description_action" model="ir.actions.report">
+                <field name="name">Job description </field>
+                <field name="model">transitor.files</field>
+                <field name="report_type">qweb-pdf</field>
+                <field name="report_name">hatech_transit.report_job_description</field>
+                <field name="report_file">hatech_transit.report_job_description</field>
+              </record>
+            
+            <record id="report_daily_action" model="ir.actions.report">
+              <field name="name">Daily Report Export</field>
+              <field name="model">transitor.files</field>
+              <field name="report_type">qweb-pdf</field>
+              <field name="report_name">hatech_transit.report_daily</field>
+              <field name="report_file">hatech_transit.report_daily</field>
+            </record>
+            <!-- MISE A JOUR 23/04/25 -->
+            
+            <!-- <record id="report_daily_action_import" model="ir.actions.report">
+              <field name="name">Daily Report Import</field>
+              <field name="model">transitor.files</field>
+              <field name="report_type">qweb-pdf</field>
+              <field name="report_name">hatech_transit.report_daily_import</field>
+              <field name="report_file">hatech_transit.report_daily_import</field>
+            </record> -->
+            <!-- ************ -->
+
+            <record id="report_daily_atd_action" model="ir.actions.report">
+              <field name="name">Daily Report Import</field>
+              <field name="model">transitor.files</field>
+              <field name="report_type">qweb-pdf</field>
+              <field name="report_name">hatech_transit.report_daily_atd</field>
+              <field name="report_file">hatech_transit.report_daily_atd</field>
+           </record>
+            <record id="report_douane_action" model="ir.actions.report">
+                <field name="name">Frais de Douane</field>
+                <field name="model">transitor.files</field>
+                <field name="report_type">qweb-pdf</field>
+                <field name="report_name">hatech_transit.report_douane</field>
+                <field name="report_file">hatech_transit.report_douane</field>
+            </record>
+            
+            <record id="report_loading_action" model="ir.actions.report">
+              <field name="name">Loading Report</field>
+              <field name="model">transitor.application</field>
+              <field name="report_type">qweb-pdf</field>
+              <field name="report_name">hatech_transit.report_loading</field>
+              <field name="report_file">hatech_transit.report_loading</field>
+          </record>
+            
+            <record id="report_waiting_truck_action" model="ir.actions.report">
+                <field name="name">Waiting Truck Report</field>
+                <field name="model">transitor.files</field>
+                <field name="report_type">qweb-pdf</field>
+                <field name="report_name">hatech_transit.report_waiting_truck</field>
+                <field name="report_file">hatech_transit.report_waiting_truck</field>
+            </record>
+            
+            <record id="report_stuffing_action" model="ir.actions.report">
+                <field name="name">Stuffing Report</field>
+                <field name="model">transitor.container</field>
+                <field name="report_type">qweb-pdf</field>
+                <field name="report_name">hatech_transit.report_stuffing</field>
+                <field name="report_file">hatech_transit.report_stuffing</field>
+            </record>
+            
+            <record id="report_truck_action" model="ir.actions.report">
+                <field name="name">Truck Report</field>
+                <field name="model">transitor.container</field>
+                <field name="report_type">qweb-pdf</field>
+                <field name="report_name">hatech_transit.report_truck</field>
+                <field name="report_file">hatech_transit.report_truck</field>
+            </record>
+            
+            
+            <record id="report_gate_pass_action" model="ir.actions.report">
+              <field name="name">Gate Pass</field>
+              <field name="model">transitor.application</field>
+              <field name="report_type">qweb-pdf</field>
+              <field name="report_name">hatech_transit.report_gate_pass</field>
+              <field name="report_file">hatech_transit.report_gate_pass</field>
+          </record>
+          
+           <record id="report_application_action" model="ir.actions.report">
+              <field name="name">Application Report</field>
+              <field name="model">transitor.application</field>
+              <field name="report_type">qweb-pdf</field>
+              <field name="report_name">hatech_transit.report_application</field>
+              <field name="report_file">hatech_transit.report_application</field>
+          </record> 
+                        
+            
+            <record id="report_number9_action" model="ir.actions.report">
+              <field name="name">Declaration</field>
+              <field name="model">transitor.application</field>
+              <field name="report_type">qweb-pdf</field>
+              <field name="report_name">hatech_transit.report_number9</field>
+              <field name="report_file">hatech_transit.report_number9</field>
+          </record>
+          
+          <record id="report_waybill_action" model="ir.actions.report">
+              <field name="name">Waybill</field>
+              <field name="model">transitor.application</field>
+              <field name="report_type">qweb-pdf</field>
+              <field name="report_name">hatech_transit.report_waybill</field>
+              <field name="report_file">hatech_transit.report_waybill</field>
+          </record>
+          
+          <record id="report_seal_invoice_action" model="ir.actions.report">
+            <field name="name">Seal Invoice</field>
+            <field name="model">account.move</field>
+            <field name="report_type">qweb-pdf</field>
+            <field name="report_name">hatech_transit.report_seal_invoice</field>
+            <field name="report_file">hatech_transit.report_seal_invoice</field>
+        </record>
+
+          <record id="report_seal_invoice_deux_action" model="ir.actions.report">
+            <field name="name">Seal Invoice Deux</field>
+            <field name="model">account.move</field>
+            <field name="report_type">qweb-pdf</field>
+            <field name="report_name">hatech_transit.report_seal_invoice_deux</field>
+            <field name="report_file">hatech_transit.report_seal_invoice_deux</field>
+        </record>
+
+
+
+        <record id="report_summary_invoice_action" model="ir.actions.report">
+            <field name="name">Report Summary Invoice</field>
+            <field name="model">account.move</field>
+            <field name="report_type">qweb-pdf</field>
+            <field name="report_name">hatech_transit.report_summary_invoice</field>
+            <field name="report_file">hatech_transit.report_summary_invoice</field>
+        </record>
+            
+            
+            
+            <!-- record id="report_seal_invoice_action" model="ir.actions.report">
+	            <field name="name">Seal Invoice</field>
+	            <field name="model">account.move</field>
+	            <field name="report_type">qweb-pdf</field>
+	            <field name="report_name">account.report_seal_invoice</field>
+	            <field name="report_file">account.report_seal_invoice</field>            
+           </record-->
+            
+
+</odoo>

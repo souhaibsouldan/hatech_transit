@@ -1,0 +1,53 @@
+<?xml version="1.0" encoding="utf-8"?>
+<openerp>
+<data>
+<template id="hatech_transit.report_waiting_truck">
+   <t t-call="web.html_container">
+    <t t-call="web.external_layout"> 
+      <div>
+      <div style="text-align:right">
+                        <p> Djibouti , le <span t-esc="time.strftime('%d-%m-%Y %H:%M:%S')"/> 
+                        </p>
+                    </div>
+      <h1 style="text-align:center; font-weight:bold">  Waiting Truck Report</h1>
+<body>
+
+<table class="table table-condensed"><br/>
+
+                   <tr>
+                       <th style="border-left:2px solid #dddddd; border-top:2px solid #dddddd; border:2px solid #dddddd; text-align:center">ESL Operation</th>
+                        <th style="border-left:2px solid #dddddd; border-top:2px solid #dddddd; border:2px solid #dddddd; text-align:center">ATD Operation</th>
+                        <th style="border-left:2px solid #dddddd; border-top:2px solid #dddddd; border:2px solid #dddddd; text-align:center">Container Number</th>
+                        <th style="border-left:2px solid #dddddd; border-top:2px solid #dddddd; border:2px solid #dddddd; text-align:center">Declaration Number</th>
+                        <th style="border-left:2px solid #dddddd; border-top:2px solid #dddddd; border:2px solid #dddddd; text-align:center">Declaration Date</th>
+                        <th style="border-left:2px solid #dddddd; border-top:2px solid #dddddd; border:2px solid #dddddd; text-align:center">Weight Kg</th>                        
+                        <th style="border-right:2px solid #dddddd; border-top:2px solid #dddddd; border:2px solid #dddddd; text-align:center">Final destination</th>
+                        
+                    </tr>
+               
+<tbody class="paiement_tbody">
+ <t t-foreach="docs" t-as="o">
+ <t t-foreach="o.containers_ids" t-as="lines_conteneurs">
+  <tr>
+    <td style="border-left:2px solid #dddddd; border:2px solid #dddddd; border-top:2px solid #dddddd; text-align:left"><span t-field="o.esl_operation"/></td>
+    <td style="border-left:2px solid #dddddd; border:2px solid #dddddd; border-top:2px solid #dddddd; text-align:left"><span t-field="o.atd_operation"/></td>
+    <td style="border-left:2px solid #dddddd; border-top:2px solid #dddddd; border:2px solid #dddddd; text-align:left"><span t-field="lines_conteneurs.container_number"/></td>
+    <td style="border-left:2px solid #dddddd; border-top:2px solid #dddddd; border:2px solid #dddddd; text-align:left"><span t-field="o.t_number"/></td>
+    <td style="border-left:2px solid #dddddd; border-top:2px solid #dddddd; border:2px solid #dddddd; text-align:left"><span t-field="o.date_declaration"/></td>
+    <td style="border-left:2px solid #dddddd; border-top:2px solid #dddddd; border:2px solid #dddddd; text-align:left"><span t-field="lines_conteneurs.poids"/></td>
+    <td style="border-left:2px solid #dddddd; border:2px solid #dddddd; border-top:2px solid #dddddd; text-align:left"><span t-field="o.destination_goods"/></td>   
+ 
+  </tr>
+  </t>
+  </t>
+</tbody>
+</table>
+
+</body>
+
+</div>
+  </t>
+    </t>
+</template>
+</data>
+</openerp>

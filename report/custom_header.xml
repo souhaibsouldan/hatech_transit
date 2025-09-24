@@ -1,0 +1,29 @@
+<?xml version='1.0' encoding='utf-8'?>
+<openerp>
+<data>
+<template id="monthly_report_header" inherit_id="web.external_layout_background">
+ <xpath expr="//div[@class='header']" position="replace">
+
+
+ <!-- <xpath expr="//div[hasclass('o_background_header')]" position="replace"> -->
+     <div class="header">
+     
+         <div class="row">
+             <div class="col-xs-3">
+                 <img t-if="res_company.logo" t-att-src="'data:image/png;base64,%s' %res_company.logo"/>
+             </div>
+             <div class="col-xs-9 text-right" style="margin-top:20px;">
+              <h5>Custom Header</h5>
+             </div>
+         </div>
+         <div class="row zero_min_height">
+             <div class="col-xs-12">
+                 <div style="border-bottom: 1px solid black;"/>
+             </div>
+         </div>        
+     </div>
+ </xpath>
+  
+</template>
+</data>
+</openerp>   

@@ -1,0 +1,203 @@
+<?xml version='1.0' encoding='utf-8'?>
+<odoo>
+
+############################################# Goods ##########################################################""
+      
+      <record id="view_application_form" model="ir.ui.view">
+            <field name="model">transitor.application</field>
+            <field name="name">transitor.application.form.view</field>            
+            <field name="arch" type="xml">
+                <form string="Appication Form">
+                      
+                                   <sheet>
+                                    <!-- <h1>
+                                        <label string="File Information " />
+                                    </h1> -->
+                                    <group colspan="2" col="2">
+                                        <group>
+                                             <field name="dossiers_id"/>
+                                             
+                                             <field name="type_reference_dossier"> </field>
+                                             <field name="bill_ofloading"> </field>
+                                        </group>
+                                        <group>
+                                             <field name="application_type" required="1"/>                                                  
+                                             <field name="name"/>
+                                        </group>
+                                        <group>
+                                             <!--field  name="declaration_number" /-->                                             
+                                             <field name="application_date"/>
+                                        </group>
+                                                                        
+                                    
+                                        <group>
+                                                  <field name="shippingline_id"> </field>
+                                                  <!-- field  name="client" context="{'intervenant_type': 'Client'}" domain="[('intervenant_type','in',['Client'])]"> </field>
+                                                  <field  name="importer" context="{'intervenant_type': 'Importer'}" domain="[('intervenant_type','in',['Importer'])]" > </field-->
+                                                  <field name="destination_goods" context="{'location_type': '0'}" domain="[('location_type','in',['0'])]"> </field>
+                                        </group>          <!--field  name="declarant"  context="{'intervenant_type': 'Declarant'}" domain="[('intervenant_type','in',['Declarant'])]"> </field-->
+                                        <group>
+                                                  <field name="code_nif"> </field>                                                  
+                                                  <field name="point_sortie" context="{'location_type': '2'}" domain="[('location_type','in',['2'])]"> </field>
+                                        </group>
+                                        <group>
+                                                  <!--field  name="numero_voyage"  > </field-->
+                                                  <field name="clearence_office" context="{'intervenant_type': 'OfficierClear'}" domain="[('intervenant_type','in',['OfficierClear'])]"> </field>
+                                                  <field name="frontier_office" context="{'intervenant_type': 'OfficierFront'}" domain="[('intervenant_type','in',['OfficierFront'])]"> </field>
+                                        </group>  
+                                    </group>                 
+                                   
+                                    <notebook>
+                                      <page string="Operation Lines">
+                                             <field name="line_ids" colspan="4" nolabel="1" widget="one2many_list">
+                                                       <list editable="bottom" multi_edit="1">
+                                                                <field name="truck_type"/>
+													            <field name="truck_number" domain="[('intervenant_type','in',['Contact'])]"/>
+													            												            
+													            <field name="driver" domain="[('intervenant_type','in',['Driver'])]"/>													            
+													            <field name="transporter_id" domain="[('intervenant_type','in',['Transporter'])]"/>													            								                    
+											                    
+										                    												                       
+													   </list>													 
+											 </field>
+                                        </page>                                            
+                                        
+                                       </notebook>
+                        </sheet>
+                <chatter reload_on_attachment="True"/>
+                </form>
+            </field>
+        </record>
+      
+      
+      
+      
+         <record id="view_application_line_form" model="ir.ui.view">
+             <field name="model">transitor.application.line</field>
+            <field name="name">transitor.application.line.form.view</field>           
+            <field name="arch" type="xml">
+                <form string="Transitor.Operation.line.form">
+                	
+                     <group string="Goods Informations" colspan="4" col="4">
+                        <field name="goods_id" on_change="onchange_goods()" options="{&quot;no_create&quot;: True}"/>
+                    	<field name="unite_type"/>
+                    	<field name="numberofpackages"/>
+                    	<field name="poids" on_change="onchange_goods_values()"/> 
+                    	<field name="gross_weight"/>                    	                   	
+                    	<field name="quantity"/>
+                    	<field name="description"/>	                   	
+                  	</group>
+                  	<group colspan="4" col="4">
+                        <field name="application_id" readonly="True"/>
+                    	<field name="name" readonly="True"/>                    	                    	
+                  	</group>
+                  	<group colspan="4" col="4" invisible="parent.application_type != 'Number9'">
+                        <field name="nomenclature_id" invisible="parent.application_type != 'Number9'"/>
+                    	<field name="amount" invisible="parent.application_type != 'Number9'"/>                    	                    	
+                  	</group>
+                  	<group string="Transport Informations" colspan="4" col="4">
+                        
+                        <field name="driver" context="{'intervenant_type': 'Driver'}" domain="[('intervenant_type','in',['Driver'])]"/>
+                    	
+                        <field name="truck_number"/>
+                    	<field name="mark"/>                    	
+                    	<field name="truck_capacity"/>	
+                    	<field name="transporter" context="{'intervenant_type': 'Transporter'}" domain="[('intervenant_type','in',['Transporter'])]"/>
+                    	<field name="contact" context="{'intervenant_type': 'Contact'}" domain="[('intervenant_type','in',['Contact'])]"/>
+                    	<field name="operation_date"/>                    	
+                    	<field name="remark"/>
+                  	</group>
+                </form>
+            </field>
+        </record>
+        
+        
+        <record id="view_application_line_tree" model="ir.ui.view">
+            <field name="name">transitor.application.line.list</field>
+            <field name="model">transitor.application.line</field>
+            <field name="type">list</field>
+            <field name="arch" type="xml">
+                <list string="Operation Lines">
+                  <field name="line_type"/>
+  		            <field name="name"/>
+  		            <field name="good_type"/>                    
+  		            <field name="goods_id"/>
+                  <field name="poids"/>
+                  <field name="quantity"/>
+                  <field name="unite_type"/>
+                  <field name="numberofpackages"/>
+                  <field name="description"/>		
+                </list>
+            </field>
+        </record>
+        
+         
+        
+        <record id="view_application_tree" model="ir.ui.view">
+            <field name="name">transitor.application.list</field>
+            <field name="model">transitor.application</field>
+            <field name="type">list</field>
+            <field name="arch" type="xml">
+                <list string="Operations">
+                    <field name="dossiers_id"/>
+                    <field name="application_type"/>
+                    <field name="name"/>
+                    <field name="declaration_number"/>
+                    <field name="type_reference_dossier"/>
+                    
+                    <field name="bill_ofloading"/>
+                    <field name="destination_goods"/>
+                    <field name="application_date"/>
+                </list>
+            </field>
+        </record>
+
+    <record id="transitor_action_form_application" model="ir.actions.act_window">
+        <field name="name">Operations</field>
+        <field name="type">ir.actions.act_window</field>
+        <field name="res_model">transitor.application</field>
+        <!-- field name="type">form</field-->
+        <field name="view_mode">list,form,kanban,pivot,graph</field>
+        <field name="view_id" ref="view_application_tree"/>
+    </record>
+    
+    <record id="transitor_action_tree_application" model="ir.actions.act_window">
+	    <field name="name">List of Operations</field>  	
+	    <field name="type">ir.actions.act_window</field>
+	    <field name="res_model">transitor.application</field>
+	   <!-- <field name="type">form</field> -->
+	    <field name="view_mode">list,form,kanban,pivot,graph</field>
+	    <field name="view_id" ref="view_application_tree"/>	    
+	</record>
+
+
+############################################# Nomenclature ##########################################################""
+      
+        <record id="view_nomenclature_tree" model="ir.ui.view">
+            <field name="name">transitor.nomenclature.list</field>
+            <field name="model">transitor.application.nomenclature</field>
+            <field name="type">list</field>
+            <field name="arch" type="xml">
+                <list string="Nomenclature">
+                    <field name="name"/>
+                    <field name="description"/>
+                </list>
+            </field>
+        </record>
+
+    <record id="transitor_action_form_nomenclature" model="ir.actions.act_window">
+        <field name="name">Nomenclature</field>
+        <field name="type">ir.actions.act_window</field>
+        <field name="res_model">transitor.application.nomenclature</field>
+        <!-- <field name="type">form</field>-->
+        <field name="view_mode">list,form</field>
+        <field name="view_id" ref="view_nomenclature_tree"/>
+    </record>
+    
+    
+    <!--  web_icon="static/description/atd_dispatching.jpg"  -->
+
+    <menuitem id="transitor_conf_nomenclature_add" action="transitor_action_form_nomenclature" parent="menu_transit_configuration" sequence="3"/>
+    <menuitem id="transitor_application_liste" action="transitor_action_tree_application" parent="menu_transit_root" sequence="2"/>
+
+</odoo>

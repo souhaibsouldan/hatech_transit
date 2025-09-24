@@ -1,0 +1,9 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<odoo>
+    <menuitem id="menu_transit_root"  name="Transit Files" web_icon="static/description/Logo_Files.svg" sequence="10"/>
+    <menuitem id="menu_transit_configuration" parent="menu_transit_root" name="Configuration" sequence="3"/>
+    <!-- menuitem id="menu_transit_configuration_dossier" parent="menu_transit_configuration" name="Records Management Configuration" sequence="1"/-->
+    <menuitem id="menu_transit_gestion_dossier" parent="menu_transit_root" name="Records Management" sequence="1"/>
+
+
+</odoo>

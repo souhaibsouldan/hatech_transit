@@ -1,0 +1,62 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<openerp>
+<data>
+<template id="custom_external_layout">
+ 	<t t-call="web.html_container">
+  		<t t-call="web.internal_layout">
+		   <!--  Multicompany -->
+		    <t t-if="o and 'company_id' in o">
+		        <t t-set="company" t-value="o.company_id"></t>
+		    </t>
+		    <t t-if="not o or not 'company_id' in o">
+		        <t t-set="company" t-value="res_company"></t>
+		    </t>
+		
+		<!--     <t t-call="hatech_transit.monthly_report_header" />
+		    <t t-raw="0" />
+		    <t t-call="hatech_transit.monthly_report_footer" /> -->
+		    
+		    <div class="header">
+		    <div class="row" style="border-bottom: 1px solid black;">
+		        <div class="col-xs-3">
+		          <!--   <img t-if="company.logo" t-att-src="'data:image/png;base64,%s' % company.logo" style="max-height: 45px;"/> -->
+		           <!--  <div t-field="company.partner_id" 
+		                        t-field-options='{"widget": "contact", "no_marker": true}' />-->
+		            </div>  
+		        <div class="col-xs-5 pull-right" style="margin-top:5px;">
+		            <t t-if="company.vat">
+		                <b>GST ID :</b>
+		                <!-- <span t-field="company.vat" /> --><br/>
+		             </t>
+		              <t t-if="company.phone">
+		                  <b>PHONE :</b>
+		                  <!-- <span t-field="company.phone" /> --><br/>
+		               </t>  
+		              
+		                 <t t-if="company.email">
+		                 <b>EMAIL :</b>
+		                                <!-- <span t-field="company.email" /> --><br/>
+		                            </t>
+		                            <t t-if="company.website">
+		                                <b>WEBSITE :</b>
+		                                <!-- <span t-field="company.website" /> -->
+		                            </t>
+		                </div>
+		            </div>
+		        </div>
+		        
+		        <div class="footer">
+		        <div class="text-center" style="border-top: 1px solid black;">
+		            <ul class="list-inline">
+		                <li>Page:</li>
+		                <li><span class="page"/></li>
+		                <li>/</li>
+		                <li><span class="topage"/></li>
+		            </ul>
+		        </div>
+		        </div>
+		    </t>
+		</t>
+</template>
+</data>
+</openerp>

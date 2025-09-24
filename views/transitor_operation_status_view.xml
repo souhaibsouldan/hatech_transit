@@ -1,0 +1,29 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<odoo>
+
+############################################# operation_status ##########################################################""
+      
+        <record id="view_operation_status_tree" model="ir.ui.view">
+            <field name="name">transitor.operation.status.list</field>
+            <field name="model">transitor.operation.status</field>
+            <field name="type">list</field>
+            <field name="arch" type="xml">
+                <list string="Operation Status">
+                    <field name='name'/>
+                </list>
+            </field>
+        </record>
+
+    <record id="transitor_action_form_operation_status" model="ir.actions.act_window" >
+        <field name="name">Operation Status</field>
+        <field name="type">ir.actions.act_window</field>
+        <field name="res_model">transitor.operation.status</field>
+        <!--<field name="view_type">form</field>-->
+        <field name="view_mode">list,form</field>
+        <field name="view_id" ref="view_operation_status_tree"/>
+    </record>
+
+    <menuitem id="transitor_conf_operation_status_add"  action="transitor_action_form_operation_status" parent="menu_transit_configuration" sequence="4"/>
+
+
+</odoo>

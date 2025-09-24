@@ -1,0 +1,208 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<odoo>
+
+############################################ transitor Aggrement ################################
+
+
+        <record id="view_aggrement_form" model="ir.ui.view">
+            <field name="name">transitor_agrement_form</field>
+            <field name="model">transitor.agrement</field>
+            <field name="type">form</field>
+            <field name="arch" type="xml">
+                            <form string="transitor.aggrement.form">
+
+                                            <group colspan="2" col="2">
+                                             <separator colspan="4" string="Custumer Information"/>
+                                             <group>
+                                                     <field name="transitor_id" required="True" options="{'no_create': True, 'no_create_edit':True}"/>
+                                                     <field name="name"> </field>
+                                             </group>
+                                             <group>
+                                                     <field name="rate" required="True" context="{'default_rate': '177,5'}"> </field>
+                                            <newline/>
+                                            </group>
+                                            </group>
+
+                                        <notebook colspan="6">
+                                           <!--  <page string="Container"> domain="[('customer','=',True)]"
+                                            <group colspan="4" col="4">
+                                                     <field  name="price_import_with_conteneur20"> </field>
+
+                                                      <field  name="price_export_with_conteneur20"> </field>
+                                                       <field  name="price_import_with_conteneur40"> </field>
+
+                                                      <field  name="price_export_with_conteneur40"> </field>
+
+                                                      <field  name="price_import_without_conteneur20"> </field>
+
+                                                      <field  name="price_export_without_conteneur20"> </field>
+                                                      <field  name="price_import_without_conteneur40" > </field>
+
+                                                      <field  name="price_export_without_conteneur40"> </field>
+                                                      <field  name="rate"> </field>
+                                            <newline/>
+                                            </group>
+                                                 </page>
+                                            <page string="Bulk">
+                                                 <group col="4" colspan="2">
+
+                                                      <field  name="price_x"> </field>
+                                                      <field  name="price_y"> </field>
+                                                 </group>
+
+                                            </page>
+                                            <page string="Vehicle">
+                                                <group col="4" colspan="2">
+
+                                                      <field  name="price_petit_vehicule"> </field>
+                                                      <field  name="price_moyen_vehicule" > </field>
+                                                      <field  name="price_grand_vehicule"> </field>
+
+                                                 </group>
+                                            </page> -->
+
+                                            <page string="Agrement Lines">
+	                                        <field name="line_ids" colspan="4" nolabel="1" widget="one2many_list"  >
+                                                       <list  editable="bottom" >
+													              <field name="dossier_type"> </field>
+													              <field name="goods_type"> </field>
+													              <field name="container_size"> </field>
+													              <field name="type_vehicule"> </field>
+													              <field name="situation"> </field>
+													              <field name="amount" > </field>
+													              <field name="price_x" ></field>
+													              <field name="price_y" > </field>
+													              <field name="rate" > </field>
+
+													          </list>
+
+											 </field>
+                                        </page>
+
+                                        </notebook>
+
+                    </form>
+            </field>
+        </record>
+
+        <record id="view_aggrement_tree" model="ir.ui.view">
+            <field name="name">transitor_agrement_tree</field>
+            <field name="model">transitor.agrement</field>
+            <field name="type">list</field>
+            <field name="arch" type="xml">
+                <list string="Aggrement">
+                    <field name="transitor_id"/>
+                    <field name="name"/>
+                    <field name="rate"/>
+                    
+                </list>
+            </field>
+        </record>
+
+    <record id="transitor_action_form_aggrement" model="ir.actions.act_window" >
+        <field name="name">Aggrement Client</field>
+        <field name="type">ir.actions.act_window</field>
+        <field name="res_model">transitor.agrement</field>
+        <!--<field name="type">form</field>-->
+        <field name="view_mode">list,form</field>
+        <field name="view_id" ref="view_aggrement_tree"/>
+    </record>
+
+    <menuitem id="transitor_conf_aggrement_add" action="transitor_action_form_aggrement"  parent="menu_transit_configuration" sequence="2"/>
+
+    <!--
+    ############################################ transitor Aggrement (old version) ################################
+        <record id="view_aggrement_form" model="ir.ui.view">
+            <field name="name">transitor_agrement_form</field>
+            <field name="model">transitor.agrement</field>
+            <field name="type">form</field>
+            <field name="arch" type="xml">
+                            <form string="transitor.aggrement.form">
+
+                                            <group colspan="4" col="4">
+                                             <separator colspan="4" string="Custumer Information"/>
+                                                     <field  name="transitor_id"></field>
+                                                     <field  name="name"> </field>
+                                            <newline/>
+                                            </group>
+                                       
+                                        <notebook colspan="6">
+                                            <page string="Container">
+                                            <group colspan="4" col="4">
+                                                     <field  name="price_import_with_conteneur20"> </field>
+                                                                                                           
+                                                      <field  name="price_export_with_conteneur20"> </field>
+                                                       <field  name="price_import_with_conteneur40"> </field>        
+                                                     
+                                                      <field  name="price_export_with_conteneur40"> </field>
+                                                      
+                                                      <field  name="price_import_without_conteneur20"> </field>
+                                                      
+                                                      <field  name="price_export_without_conteneur20"> </field>
+                                                      <field  name="price_import_without_conteneur40" > </field> 
+                                                      
+                                                      <field  name="price_export_without_conteneur40"> </field>
+                                                      <field  name="rate"> </field>
+                                            <newline/>                                            
+                                            </group>       
+                                                 </page>
+                                            <page string="Bulk">
+                                                 <group col="4" colspan="2">                                
+                                                                                                            
+                                                      <field  name="price_x"> </field> 
+                                                      <field  name="price_y"> </field>
+                                                 </group>     
+                                                      
+                                            </page>
+                                            <page string="Vehicle">
+                                                <group col="4" colspan="2">
+                                                                                                            
+                                                      <field  name="price_petit_vehicule"> </field>
+                                                      <field  name="price_moyen_vehicule" > </field>                                                      
+                                                      <field  name="price_grand_vehicule"> </field>
+                                                      
+                                                 </group>     
+                                            </page>
+                                           
+                                        </notebook>
+
+                    </form>
+            </field>
+        </record>
+        
+        <record id="view_aggrement_tree" model="ir.ui.view">
+            <field name="name">transitor_agrement_tree</field>
+            <field name="model">transitor.agrement</field>
+            <field name="type">tree</field>
+            <field name="arch" type="xml">
+                <list string="Aggrement">
+                    <field name="transitor_id"/>
+                    <field name="price_import_with_conteneur20"/>
+                    <field name="price_import_with_conteneur40"/>
+                    <field name="price_import_without_conteneur20"/>
+                    <field name="price_import_without_conteneur40"/>
+                    <field name="price_export_with_conteneur20"/>
+                    <field name="price_export_with_conteneur40"/>
+                    <field name="rate"/>
+                </list>
+            </field>
+        </record>
+
+    <record model="ir.actions.act_window" id="transitor_action_form_aggrement">
+        <field name="name">Aggrement Client</field>
+        <field name="type">ir.actions.act_window</field>
+        <field name="res_model">transitor.agrement</field>
+        <field name="type">form</field>
+        <field name="view_mode">list,form</field>
+        <field name="view_id" ref="view_aggrement_tree"/>
+
+         <menuitem id="transitor_conf_aggrement_add" action="transitor_action_form_aggrement"  parent="menu_transit_configuration" sequence="2"/>
+    <menuitem id="transitor_agrement_liste" action="transitor_action_form_aggrement"  parent="menu_transit_root" sequence="3"/>
+
+    </record> -->
+
+
+
+
+
+</odoo>

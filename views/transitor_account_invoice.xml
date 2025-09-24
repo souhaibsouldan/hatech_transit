@@ -1,0 +1,67 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<odoo>
+
+		<!--record id="ir_actions_server_create_test"
+			model="ir.actions.server">
+			<field name="name">Générer Facture clients</field>
+			<field name="model_id" ref="hatech_transit.model_account_move" />
+			<field name="binding_model_id"
+				ref="hatech_transit.model_account_move" />
+			<field name="type">ir.actions.server</field>
+			<field name="state">code</field>
+			<field name="code">
+				action = records.generate_customer_invoice()
+			</field>
+		</record-->
+
+		<!-- Vue formulaire Pour Client -->
+		
+		<record id="view_move_form" model="ir.ui.view">
+		    <field name="name">transitor.customer.invoice.form</field>
+		    <field name="model">account.move</field>
+		    <field name="inherit_id" ref="account.view_move_form" />
+		    <field name="arch" type="xml">
+			
+				<header>				
+					<button name="add_autolines" string="Ajouter les frais"
+						type="object"
+						confirm=" Etez-vous sûre de vouloir completer cette facture ?"/>
+				</header>				
+				<xpath expr="//div[@class='o_col']" position="after">
+
+					<field name="atd_operation" string="File N°"
+						options="{'no_create': True, 'no_create_edit':True}" domain="[('state', 'in', ['Processing', 'Invoiced', 'Paid'])]" />
+				</xpath>
+			</field>
+		</record>
+
+		<!-- Vue Tree Pour Client -->
+		
+		<record id="view_invoice_tree" model="ir.ui.view">
+			<field name="model">account.move</field>
+			<field name="name">view.inherit.account.out.invoice.list</field>
+			<field name="inherit_id" ref="account.view_invoice_tree" />
+			<field name="arch" type="xml">
+				<field name="name" position="before">
+					<field name="atd_operation" string="File N°" />
+				</field>
+			</field>
+		</record>
+
+  
+  
+      <!-- Vue Filter Pour Client -->
+        
+		<record id="view_account_invoice_filter" model="ir.ui.view">
+			<field name="model">account.move</field>
+			<field name="name">view.inherit.account.invoice.filter</field>
+			<field name="inherit_id" ref="account.view_account_invoice_filter" />
+			<field name="arch" type="xml">
+				<field name="name" position="before">
+					<field name="atd_operation" string="File N°" />
+				</field>
+			</field>
+		</record>
+
+			
+</odoo>

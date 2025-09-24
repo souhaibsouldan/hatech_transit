@@ -1,0 +1,76 @@
+<?xml version="1.0"?>
+<openerp>
+<data>
+<template id="hatech_transit.report_douane">
+ <t t-call="web.html_container">
+ 	<t t-foreach="docs" t-as="doc">
+    	<t t-call="web.external_layout">
+    <!-- <t t-call="web.basic_layout"> -->
+      <div >
+      			<div style="text-align:right">
+                        <p>Djibouti , le
+                            <span t-esc="time.strftime('%d-%m-%Y %H:%M:%S')"/> 
+                        </p>
+                    </div>
+      <h2 style="text-align:center; font-weight:bold"> Formulaire de paiement des frais de douane </h2>
+<body>
+<t t-set="total" t-value="0" />
+<t t-set="i" t-value="0" />
+<table class="table table-condensed"><br/>
+
+                   <tr>
+                     
+                        <th style="border-left:2px solid #dddddd; border-top:2px solid #dddddd; border:2px solid #dddddd; text-align:center">N° OP ATD </th>
+  <th style="border-left:2px solid #dddddd; border-top:2px solid #dddddd; border:2px solid #dddddd; text-align:center">ID JOB</th>
+                      
+                        <th style="border-left:2px solid #dddddd; border-top:2px solid #dddddd; border:2px solid #dddddd; text-align:center">N° Declaration </th>
+
+<th style="border-left:2px solid #dddddd; border-top:2px solid #dddddd; border:2px solid #dddddd; text-align:center">N° Liquidation </th>
+                        <th style="border-left:2px solid #dddddd; border-top:2px solid #dddddd; border:2px solid #dddddd; text-align:center">Date Declaration </th>
+                                   
+                        <th style="border-right:2px solid #dddddd; border-top:2px solid #dddddd; border:2px solid #dddddd; text-align:center">Montant </th>
+                        
+                    </tr>
+               
+<tbody class="paiement_tbody">
+ <t t-foreach="docs" t-as="o">
+ <t t-foreach="o" t-as="containers_ids">
+  <tr>
+    
+    <td style="border-left:2px solid #dddddd; border:2px solid #dddddd; border-top:2px solid #dddddd; text-align:center"><span t-field="o.atd_operation"/></td>
+    <td style="border-left:2px solid #dddddd; border:2px solid #dddddd; border-top:2px solid #dddddd; text-align:center"><span t-field="o.name"/></td>
+   
+    <td style="border-left:2px solid #dddddd; border-top:2px solid #dddddd; border:2px solid #dddddd; text-align:center"><span t-field="o.t_number"/></td>
+<td style="border-left:2px solid #dddddd; border-top:2px solid #dddddd; border:2px solid #dddddd; text-align:center"><span t-field="o.l_number"/></td>
+    <td style="border-left:2px solid #dddddd; border-top:2px solid #dddddd; border:2px solid #dddddd; text-align:center"><span t-field="o.date_declaration"/></td>
+   
+    <td style="border-left:2px solid #dddddd; border:2px solid #dddddd; border-top:2px solid #dddddd; text-align:center">3000</td>   
+ <t t-set="total" t-value="total+3000" />
+<t t-set="i" t-value="i+1" />
+  </tr>
+  </t>
+  </t>
+<tr>
+                 <td style="font-weight: bold;border-left:2px solid #dddddd; border:2px solid #dddddd; border-top:2px solid #dddddd; text-align:center" colspan="2" class="text-right">Nombre des déclarations : <t t-esc="i" /> </td>
+                            <td style="font-weight: bold;border-left:2px solid #dddddd; border:2px solid #dddddd; border-top:2px solid #dddddd" colspan="3" class="text-right"> Total en DJF :  </td>
+                                    <td  style="font-weight: bold;border-left:2px solid #dddddd; border:2px solid #dddddd; border-top:2px solid #dddddd; text-align:center" >  <t t-esc="total" /> </td>
+                        </tr>
+</tbody>
+</table>
+<p><strong>Cet état est arrêté à la somme de : <t t-esc="total" /> FDJ </strong></p> 
+<p>Règlement par chèque N° :</p>
+</body>
+<br/><br/><br/>
+
+               <div class="col-xs-6 col-md-6"><strong/> </div>
+               <!-- div class="col-xs-6 col-md-6"><strong>For Hatech Transit</strong></div-->
+               
+
+
+</div>
+  </t>
+   </t>
+   </t>
+</template>
+</data>
+</openerp>

@@ -1,0 +1,225 @@
+<?xml version='1.0' encoding='utf-8'?>
+<odoo>
+
+
+<!--       <menuitem id="menu_transit_configuration" parent="menu_transit_root" name="Configuration" sequence="2"/> -->
+<!--       <menuitem id="menu_transit_configuration_dossier" parent="menu_transit_configuration" name="Records Management Configuration" sequence="1"/> -->
+<!--       <menuitem id="menu_transit_gestion_dossier" parent="menu_transit_root" name="Records Management" sequence="1"/> -->
+
+################################################ GESTION DES DOSSIERS  ##################################################
+     
+           
+        <record id="view_dossier_form" model="ir.ui.view">
+            <field name="name">transitor.files.form.view</field>
+            <field name="model">transitor.files</field>
+            <field name="arch" type="xml">
+                <form string="Transitor.files.form">
+                        <header>
+                                <button name="etat_entraitement" string="Valider" type="object" invisible="state != 'Open'"/>	
+                                <button name="etat_cloture" string="Cloturer" type="object" invisible="state != 'Paid'" confirm=" Etez-vous sûre de vouloir clotûrer ce dossier ?"/>
+                                <button name="etat_canceled" string="Annuler" type="object" invisible="state != 'Open' and state != 'Processing'" confirm=" Etez-vous sûre de vouloir annuler ce dossier ?"/>
+                   
+                                <field name="state" widget="statusbar"/>
+                        </header>
+                                   <sheet>
+                                    <!-- <h1>
+                                        <label string="File Information " />
+                                    </h1> -->
+                                    <group colspan="4" col="4">
+                                    
+                                             <field name="transitor_id" readonly="state != 'Open'" options="{'no_create': True, 'no_create_edit':True}" domain="[('customer_rank','=',1)]"/>
+                                             <field name="dossier_type" readonly="state != 'Open'"/>
+                                             <field name="name" string="Dossier Number" readonly="state != 'Open'"> </field>
+                                             <field name="shippingline_id" domain="[('is_shipping_line','=','True')]" readonly="state != 'Open'" options="{'no_create': True, 'no_create_edit':True}"> </field>                                        
+                                            
+                                    </group>
+                                    <group colspan="2" col="2">
+                                     <field name="description" required="1" readonly="state != 'Open'"/>                                                  
+                                    <newline/>
+                                    </group>
+                                       
+                                    <notebook colspan="6">
+                                        <page string="Main Information" readonly="state != 'Open'">
+                                         <group string="General Informations" colspan="4" col="4">
+                                                  <field name="consignee" required="1" context="{'intervenant_type': 'Client'}" domain="[('intervenant_type','in',['Client'])]" readonly="state != 'Open'"> </field> 
+                                                  <field name="reference_dossier" required="1" readonly="state != 'Open'"> </field>
+                                                  <field name="operation_number" readonly="state != 'Open'"> </field>
+                                                  <field name="esl_operation" readonly="state != 'Open'"> </field>
+                                                  <field name="atd_operation" readonly="state != 'Open'"> </field>
+                                                  <field name="status_id" options="{'no_create': True, 'no_create_edit':True}"> </field>
+                                                  <!--field  name="tin_number"  attrs="{'readonly': [('state','!=','Open')]}"> </field-->
+                                                  <field name="hs_code" readonly="state != 'Open'"> </field>
+                                                  <field name="c_number" readonly="state != 'Open'"> </field>
+                                                  <field name="l_number" readonly="state != 'Open'"> </field>
+                                                  <field name="t_number" readonly="state != 'Open'"> </field>
+                                                  <field name="date_declaration" readonly="state != 'Open'"> </field>
+                                                  <field name="received_date" required="1" readonly="state != 'Open'"> </field>
+                                                  <field name="commentaire" string="Comment" readonly="state != 'Open'"> </field>
+                                            </group>
+                                            <group string="Vessel Informations" colspan="4" col="4">
+                                                      <field name="vessel" readonly="state != 'Open'"> </field>
+                                                      <field name="numero_voyage" readonly="state != 'Open'"> </field>
+                                                      <field name="date_depart" readonly="state != 'Open'"> </field>
+                                                      <field name="date_arrivee" readonly="state != 'Open'"> </field> 
+                                                      <field name="origine_goods" context="{'location_type': '1'}" domain="[('location_type','in',['1'])]" readonly="state != 'Open'"> </field>
+				                                      <field name="destination_goods" context="{'location_type': '0'}" domain="[('location_type','in',['0'])]" readonly="state != 'Open'"> </field>                                                      
+                                          	</group> 
+                                        </page>                                        
+                                        <page string="Marchandises">
+	                                        <group colspan="4" col="4">
+	                                        		<field name="goods_type" required="1" string="Goods Type" readonly="state != 'Open'"/>
+	                                              	<field name="situation" required="1" readonly="state != 'Open'"> </field>
+	                                              	<field name="container_20" string="20P" readonly="state != 'Open'"> </field>
+                                                 	<field name="container_40" string="40P" readonly="state != 'Open'"> </field>
+                                                 	<field name="number_vehicule" readonly="state != 'Open'"> </field>	                                              	
+                                                 	<field name="number_package" readonly="state != 'Open'"> </field> 
+                                                 	<field name="total_weight" readonly="state != 'Open'"> </field> 
+                                                 	<field name="total_weight_cbm" readonly="state != 'Open'"> </field> 
+                                                          
+	                                         </group>
+                                             <field name="containers_ids" colspan="4" nolabel="1" widget="one2many_list">
+                                                       <list editable="bottom">
+													              <field name="container_size"> </field>  
+													              <field name="type_vehicule"> </field>
+													              <field name="container_number"> </field>	
+													              <field name="numero_seal"> </field>												              
+													              <field name="poids"> </field>
+													              <field name="volume"> </field>
+													              <field name="numberofpackages"/> 
+													              <field name="quantity"> </field>
+													              <field name="description"> </field>
+													                       
+													          </list>
+													 
+											 </field>
+                                        </page>
+                                        <page string="Operations">
+                                             <field name="applications_ids" colspan="4" nolabel="1" widget="one2many_list">
+                                                      	<list string="Operations">
+										                    <field name="application_type"/>
+										                    <field name="name"/>
+										                    <field name="declaration_number"/>
+										                    <field name="bill_ofloading"/>
+										                    <field name="application_date"/>
+										                </list>
+													 
+											 </field>
+                                        </page>
+
+                                       <page string="Factures">
+                                             <field name="account_invoice_id" colspan="4" nolabel="1" widget="one2many_list">
+                                                      	<list string="Factures" context="{'type':'out_invoice', 'journal_type': 'sale'}"> 
+										                   <!-- <field name="vendor_display_name" groups="base.group_user" string="Vendor"/> -->
+										                    <field name="partner_id"/>
+										                    <field name="display_name"/>
+										                    <field name="date"/>
+										                    <field name="amount_total_signed"/>
+										                    <field name="state"/>
+										                    <field name="commercial_partner_id" invisible="1"/>
+										                   <!-- <field name="move_type" context = "{'type':'out_invoice', 'journal_type': 'sale'}" domain = "[('type','=','out_invoice')]" invisible="[('type','=','out_invoice')]"/> -->
+										                </list>
+													 
+											 </field>
+                                        </page>
+                                    </notebook>
+                        </sheet>
+                 <div class="o_attachment_preview"/>
+                 <div class="oe_chatter">
+                    <field name="message_follower_ids" widget="mail_followers"/>
+                    <field name="activity_ids" widget="mail_activity"/>
+                    <field name="message_ids" widget="mail_thread"/>
+                </div>
+                </form>
+            </field>
+        </record>
+        
+       <record id="view_dossier_tree" model="ir.ui.view">
+            <field name="name">transitor_dossier_tree</field>
+            <field name="model">transitor.files</field>
+            <field name="type">list</field>
+            <field name="arch" type="xml">
+          <list string="transitor.dossiers.tree" decoration-danger="state == 'Processing'" decoration-muted="state == 'Open'" decoration-warning="state == 'Billing'" decoration-success="state == 'Invoiced'" decoration-info="state == 'Closed'">
+              <field name="name" string="JOB N°"> </field>
+              <field name="transitor_id"> </field>
+              <field name="dossier_type"/>              
+              <field name="goods_type"> </field>              
+              <!-- field name="description" string="Consign"></field-->
+              <field name="reference_dossier"/>  
+              <field name="esl_operation" string="ESL N°"/>
+              <field name="atd_operation"/>                                                        
+              <field name="status_id"/>
+              <field name="state" string="Status"/>
+              <field name="create_date"/>
+
+          </list>
+          
+        </field>
+</record>
+
+
+<record model="ir.ui.view" id="view_dossier_graph">
+            <field name="name">Graphique sur les dossiers</field>
+            <field name="model">transitor.files</field>
+            <field name="type">graph</field>
+            <field name="arch" type="xml">
+                <graph string="Liste des dossiers" type="pie">
+                    <field name="transitor_id" group="True"/>
+                </graph>
+            </field>
+        </record>
+
+
+<record id="view_dossier_search" model="ir.ui.view">
+            <field name="name">List of Files</field>
+            <field name="model">transitor.files</field>
+            <field name="type">search</field>
+            <field name="arch" type="xml">
+            <search string="Liste des dossiers">
+                   <group>
+                        
+                           <separator orientation="vertical"/>
+                           <field name="name" string="Job N°"/>
+                           <field name="esl_operation" string="ESL N°"/>
+                           <!--field  name="batch_number"> </field-->
+                           <field name="reference_dossier"/>
+                           <field name="atd_operation"/>
+                    </group>
+                    <newline/>
+                   
+                    <group expand="0" string="Groupe Par...">
+                        <filter string="Transitaire" icon="terp-partner" name="transitor_id" context="{'group_by':'transitor_id'}"/>
+                        <filter string="Statut Operation" name="status_id" icon="terp-personal" context="{'group_by':'status_id'}"/>
+                        <separator orientation="vertical"/>
+                        <filter string="Situation" icon="terp-folder-orange" name="situation" context="{'group_by':'situation'}"/>
+                        <filter string="Shipping Line" icon="terp-stock_effects-object-colorize" name="shippingline_id" context="{'group_by':'shippingline_id'}"/>
+                        <separator orientation="vertical"/>
+                         <filter string="Status" icon="terp-dolar" name="state" context="{'group_by':'state'}"/>
+                        <separator orientation="vertical"/>
+                    </group>
+          </search>
+          </field>
+</record>
+
+<!-- <record model="ir.actions.act_window" id="transitor_action_form_dossier">
+    <field name="name">New Files</field>  	
+    <field name="type">ir.actions.act_window</field>
+    <field name="res_model">transitor.files</field>
+    <field name="view_type">form</field>
+    <field name="view_mode">form</field>
+<field name="view_id" ref="view_dossier_form"/>
+</record> -->
+
+<!-- <menuitem action="transitor_action_form_dossier" id="transitor_dossier_add" parent="menu_transit_gestion_dossier" sequence="2"/>
+ -->
+<record id="transitor_action_tree_dossier" model="ir.actions.act_window">
+    <field name="name">List of Files</field>  	
+    <field name="type">ir.actions.act_window</field>
+    <field name="res_model">transitor.files</field>
+    <!--<field name="type">form</field>-->
+    <field name="view_mode">list,form,kanban,pivot,graph</field>
+    <field name="view_id" ref="view_dossier_tree"/>
+    <field name="search_view_id" ref="view_dossier_search"/>
+</record>
+    <menuitem id="transitor_dossier_liste" action="transitor_action_tree_dossier" parent="menu_transit_root" sequence="1"/>
+
+</odoo>

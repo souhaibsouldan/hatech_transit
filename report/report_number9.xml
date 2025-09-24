@@ -1,0 +1,270 @@
+<?xml version="1.0" encoding="utf-8"?>
+<openerp>
+<data>
+<template id="hatech_transit.report_number9">
+<t t-call="web.basic_layout">
+    <t t-foreach="docs" t-as="o">
+ <div class="header">
+
+        <div class="row">
+            <div class="col-xs-3">
+                <img  t-att-src="'/hatech_transit/static/src/img/logo_douane.png'" style="max-height: 150px;"/>
+            </div>             
+      
+ </div>
+        <div class="row zero_min_height">
+            <div class="col-xs-12">
+                <div style="border-bottom: 2px solid black;"/>
+            </div>
+        </div>
+
+            <div class="col-xs-12" style="text-align: center">
+                <t t-if="o.application_type == 'Number9' ">
+                    <img class="center"  t-att-src="'/hatech_transit/static/src/img/number_9.png'" />
+                </t>
+                <t t-if="o.application_type == 'Number4' ">
+                    <img class="center"  t-att-src="'/hatech_transit/static/src/img/number_4.PNG'" />
+                </t>
+                <t t-if="o.application_type == 'Number2' ">
+                    <img class="center"  t-att-src="'/hatech_transit/static/src/img/number_2.PNG'" />
+                </t>
+                <t t-if="o.application_type == 'Number5' ">
+                    <img class="center"  t-att-src="'/hatech_transit/static/src/img/number_5.PNG'" />
+                </t>
+                <t t-if="o.application_type == 'Number7' ">
+                    <img class="center"  t-att-src="'/hatech_transit/static/src/img/number_7.PNG'" />
+                </t>
+            </div>
+
+        </div>
+
+      <div class="page">
+    
+      
+
+<body>
+    <style>
+         #td, #tr {
+            font-size: 12px;
+          border-collapse: collapse;
+          padding: 10px;
+        }
+    </style>
+    <br/><br/><br/>
+    <div class="row">
+                   <h5>
+    <div style="text-align:left" class="col-xs-12">
+                        <p><strong> Date : </strong>
+                            <span t-esc="time.strftime('%d/%m/%Y')"/>
+                        </p>
+    </div> </h5> </div>
+
+    <table style="width:100%" >
+      <tr id="tr">
+        <td id="td" colspan="4" style="text-align:left"><strong> Destinataire réel : </strong> <span t-field="o.destination_goods"/></td>
+        <td id="td"></td>
+      </tr>
+      <tr id="tr">
+        <td id="td" colspan="4" style="text-align:left"><strong> Déclarant  : </strong> <span t-field="o.declarant"/></td>
+        <td id="td" style="text-align:right"><strong> Inspection  : <input type="checkbox" style="min-height:80px;min-width:80px;"/> </strong> </td>
+      </tr>
+      <tr id="tr">
+          <td id="td" colspan="4" style="text-align:left"><strong> Code NIF : </strong><span t-field="o.code_nif"/></td>
+          <td id="td" style="text-align:right"> </td>
+      </tr>
+      <tr id="tr">
+          <td id="td" colspan="4" style="text-align:left"><strong> N° D/O : </strong><span t-field="o.declaration_number"/></td>
+          <td id="td" style="text-align:right"> </td>
+      </tr>
+      <tr id="tr">
+          <td id="td" colspan="4" style="text-align:left"><strong> N° conteneur  : </strong><span t-field="o.dossiers_id.container_20"/> * <span t-field="o.dossiers_id.container_40"/></td>
+          <td id="td" style="text-align:right"><strong> Admis conforme sur document :  <input type="checkbox"/></strong> </td>
+      </tr>
+        <tr id="tr">
+          <td id="td" colspan="4" style="text-align:left"><strong> Bateau : </strong><span t-field="o.dossiers_id.vessel"/></td>
+          <td id="td" style="text-align:right"> </td>
+      </tr>
+        <tr id="tr">
+          <td id="td" colspan="4" style="text-align:left"><strong> N° voyage : </strong><span t-field="o.numero_voyage"/> </td>
+          <td id="td" style="text-align:right"><strong> Régime Fiscal :   <input type="checkbox"/></strong> </td>
+      </tr>
+        <tr id="tr">
+          <td id="td" colspan="4" style="text-align:left"><strong> N° B/L : </strong> <span t-field="o.bill_ofloading"/></td>
+          <td id="td" style="text-align:right"> </td>
+      </tr>
+        <tr id="tr">
+          <td id="td" colspan="4" style="text-align:left"><strong> Nombre de facture : </strong> 1 </td>
+          <td id="td" style="text-align:right"> </td>
+      </tr>
+</table>
+<!--
+<table class="table table-condensed" style="width:100%;"><br/><br/><br/><br/><br/>
+
+            <div class="row">
+                   <h4>
+<div style="text-align:left" class="col-xs-12">
+                        <p><strong> Date : </strong>
+                            <span t-esc="time.strftime('%d/%m/%Y')"/> 
+                        </p>
+                    </div>
+<br/><br/>
+<div style="height:2em" class="col-xs-12 col-md-12"><strong> Destinataire réel : </strong> <span t-field="o.destination_goods"/>   </div>
+
+<div style="height:2em" class="col-xs-8 col-md-8"><strong> Déclarant  : </strong> <span t-field="o.declarant"/> </div>
+<div style="text-align:right ; height:2em" class="col-xs-4 col-md-4"><strong> Inspection  : <input type="checkbox" style="min-height:80px;min-width:80px;"/> </strong> </div>
+
+ 
+
+<div style="height:2em" class="col-xs-12 col-md-12"><strong> Code NIF : </strong><span t-field="o.code_nif"/></div>
+
+<div style="height:2em" class="col-xs-12 col-md-12"><strong> N° D/O : </strong><span t-field="o.declaration_number"/></div>
+
+ <div style="height:2em" class="col-xs-6 col-md-6"><strong> N° conteneur  : </strong><span t-field="o.dossiers_id.container_20"/> * <span t-field="o.dossiers_id.container_40"/></div>
+ <div style="text-align:right ; height:2em" class="col-xs-6 col-md-6"><strong> Admis conforme sur document :  <input type="checkbox"/></strong> </div>
+ 
+ <div style="height:2em" class="col-xs-12 col-md-12"><strong> Bateau : </strong><span t-field="o.dossiers_id.vessel"/> </div>
+
+ <div style="height:2em" class="col-xs-6 col-md-6"><strong> N° voyage : </strong><span t-field="o.numero_voyage"/> </div>
+ <div style="text-align:right ; height:2em" class="col-xs-6 col-md-6"><strong> Régime Fiscal :   <input type="checkbox"/></strong> </div>
+ 
+ <div style="height:2em" class="col-xs-12 col-md-12"><strong> N° B/L : </strong><span t-field="o.bill_ofloading"/> </div>
+
+ <div style="height:2em" class="col-xs-6 col-md-6"><strong> Nombre de facture : </strong> 1</div>
+ <div style="text-align:right ; height:2em" class="col-xs-6 col-md-6"><strong> Taux :   <input type="checkbox"/></strong></div>
+ 
+ <div style="height:2em" class="col-xs-12 col-md-12"><strong> Pays d'orgine  : </strong><span t-field="o.dossiers_id.origine_goods"/> </div>
+
+ <div style="height:2em" class="col-xs-12 col-md-12"><strong> Pays d'exportation : </strong><span t-field="o.destination_goods"/> </div>
+ 
+                    </h4>
+
+<br/>
+
+         <h3>
+
+         </h3>
+             </div>
+</table> --> <br/>
+    <table class="table table-condensed">
+
+      <tr style="border-left:1px solid black; border-top:1px solid black; border:1px solid black; text-align:center">
+         <td style="border-left:1px solid black; border:1px solid black; border-top:1px solid black; text-align:center;font-size: 18px"> NOMENCLATURE
+SH
+ </td>
+         <td style="border-left:1px solid black; border-top:1px solid black; border:1px solid black; text-align:center;font-size: 18px">DESCRIPTION </td>
+         <td style="border-left:1px solid black; border-top:1px solid black; border:1px solid black; text-align:center;font-size: 18px">QUANTITE </td>
+        <td style="border-left:1px solid black; border-top:1px solid black; border:1px solid black; text-align:center;font-size: 18px">TYPE </td>
+         <td style="border-left:1px solid black; border-top:1px solid black; border:1px solid black; text-align:center;font-size: 18px">POIDS EN KGS </td>
+         <td style="border-left:1px solid black; border-top:1px solid black; border:1px solid black; text-align:center;font-size: 18px">VALEUR EN FDJ </td>
+       
+     </tr>
+ 
+<tbody class="paiement_tbody">
+ <t t-foreach="o.line_ids" t-as="line">
+  <tr style="border-left:1px solid black; border-top:1px solid black; border:1px solid black; text-align:center">
+    <td style="border-left:1px solid black; border:1px solid black; border-top:1px solid black; text-align:center"><span t-field="line.nomenclature_id"/></td>
+    <td style="border-left:1px solid black; border-top:1px solid black; border:1px solid black; text-align:center"><span t-field="line.description"/></td>
+    <td style="border-left:1px solid black; border-top:1px solid black; border:1px solid black; text-align:center"><span t-field="line.quantity"/></td>
+    <td style="border-left:1px solid black; border-top:1px solid black; border:1px solid black; text-align:center"><span t-field="line.unite_type"/></td>
+    <td style="border-left:1px solid black; border-top:1px solid black; border:1px solid black; text-align:center"><span t-field="line.poids"/></td>
+    <td style="border-left:1px solid black; border-top:1px solid black; border:1px solid black; text-align:center"><span t-field="line.amount"/></td>
+    
+    
+  </tr>
+<!--    <tr height="30">
+    <td style="border-left:1px solid black; border:1px solid black; border-top:1px solid black; text-align:center"/>
+    <td style="border-left:1px solid black; border:1px solid black; border-top:1px solid black; text-align:center"/>
+    <td style="border-left:1px solid black; border-top:1px solid black; border:1px solid black; text-align:center"/>
+    <td style="border-left:1px solid black; border-top:1px solid black; border:1px solid black; text-align:center"/>
+    <td style="border-left:1px solid black; border-top:1px solid black; border:1px solid black; text-align:center"/>
+    <td style="border-left:1px solid black; border-top:1px solid black; border:1px solid black; text-align:center"/>
+    
+  </tr> -->
+<!--   <tr height="30">
+    <td style="border-left:1px solid black; border:1px solid black; border-top:1px solid black; text-align:center"/>
+    <td style="border-left:1px solid black; border:1px solid black; border-top:1px solid black; text-align:center"/>
+    <td style="border-left:1px solid black; border-top:1px solid black; border:1px solid black; text-align:center"/>
+    <td style="border-left:1px solid black; border-top:1px solid black; border:1px solid black; text-align:center"/>
+    <td style="border-left:1px solid black; border-top:1px solid black; border:1px solid black; text-align:center"/>
+    <td style="border-left:1px solid black; border-top:1px solid black; border:1px solid black; text-align:center"/>
+    
+  </tr>
+  <tr height="30">
+    <td style="border-left:1px solid black; border:1px solid black; border-top:1px solid black; text-align:center"/>
+   <td style="border-left:1px solid black; border:1px solid black; border-top:1px solid black; text-align:center"/>
+    <td style="border-left:1px solid black; border-top:1px solid black; border:1px solid black; text-align:center"/>
+    <td style="border-left:1px solid black; border-top:1px solid black; border:1px solid black; text-align:center"/>
+    <td style="border-left:1px solid black; border-top:1px solid black; border:1px solid black; text-align:center"/>
+    <td style="border-left:1px solid black; border-top:1px solid black; border:1px solid black; text-align:center"/>
+    
+  </tr> -->
+ </t>  </tbody> </table><br/>
+<table class="table table-condensed">
+  <tr style="border-left:1px solid black; border-top:1px solid black; border:1px solid black; text-align:center">
+  <td rowspan="2" style="border-left:1px solid black; border-top:1px solid black; border:1px solid black; text-align:center">
+         A compléter par le propriétaire des marchandises
+       
+ </td>
+  <td colspan="5" style="border-left:1px solid black; border-top:1px solid black; border:1px solid black; text-align:left">
+        Cocher la case correspondante
+ </td>
+ 
+  </tr>
+  <tr style="border-left:1px solid black; border-top:1px solid black; border:1px solid black; text-align:center">
+ 
+
+
+
+ <td colspan="4" style="border-left:1px solid black; border-top:1px solid black; border:1px solid black; text-align:left">
+       <div style="text-align:left ; height:2em" class="col-xs-6 col-md-6"><strong> <input type="checkbox"/></strong> Import</div>
+       <div style="text-align:left ; height:2em" class="col-xs-6 col-md-6"><strong> <input type="checkbox"/></strong> Transit</div>
+        <div style="text-align:left ; height:2em" class="col-xs-6 col-md-6"><strong> <input type="checkbox"/></strong>Transbordement </div>
+       <div style="text-align:left ; height:2em" class="col-xs-6 col-md-6"><strong> <input type="checkbox"/></strong> Exportation </div>
+       <div style="text-align:left ; height:2em" class="col-xs-6 col-md-6"><strong> <input type="checkbox"/> </strong> Admission temporaire </div>
+       <div style="text-align:left ; height:2em" class="col-xs-6 col-md-6"><strong> <input type="checkbox"/></strong> Entrepôt </div>
+       <div style="text-align:left ; height:2em" class="col-xs-6 col-md-6"><strong> <input type="checkbox"/> </strong> Declartion d'entrée FZCO </div>
+
+
+ 
+ 
+ </td>
+ <td style="border-left:1px solid black; border-top:1px solid black; border:1px solid black; text-align:left">
+        <p>
+      <div style="height:2em" class="col-xs-12 col-md-12"><strong> Point Sortie : <span t-field="o.point_sortie"/></strong> </div> </p>
+      <div style="height:2em" class="col-xs-12 col-md-12"><strong> Destination : <span t-field="o.destination_goods"/></strong> </div>
+ </td>
+
+
+ </tr>
+ 
+ <tr>
+</tr>
+<!-- </tbody> -->
+
+
+<tr>
+
+       
+</tr>
+
+
+</table><br/>
+    <table style="width:100%">
+        <tr id="tr" >
+            <td  id="td" colspan="4" style="text-align:left" ><strong>  Cachet Douane  </strong></td>
+            <td  id="td" style="text-align:right"><strong> Déclarant  </strong></td>
+        </tr>
+    </table>
+<!--
+           <div class="row">
+                <br/> 
+                 <div style="font-size: 18px; text-align:right;" class="col-xs-4 col-md-4"> <strong>  Cachet Douane : .......... </strong></div>
+
+                 <div style="font-size: 18px; text-align:left;" class="col-xs-4 col-md-4"><strong> Déclarant : ........ </strong></div>
+            </div>-->
+</body>
+</div>
+</t></t>
+</template>
+</data>
+</openerp>

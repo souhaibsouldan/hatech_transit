@@ -1,0 +1,100 @@
+<?xml version="1.0" ?>
+<odoo>
+  <data noupdate="">
+
+  	<!-- Shipping line records -->
+  
+	<record id="shipping_line_1" model="res.partner">
+		<field name="name"> PIL Djibouti </field>
+	</record>
+
+	<record id="shipping_line_2" model="res.partner">
+		<field name="name"> MSC Djibouti </field>
+	</record>
+
+	<record id="shipping_line_3" model="res.partner">
+		<field name="name">CMA-CGM </field>
+	</record>
+
+	<record id="shipping_line_4" model="res.partner">
+		<field name="name"> MAERSK </field>
+	</record>
+
+	<record id="shipping_line_5" model="res.partner">
+		<field name="name"> SABA INTERNATIONAL SHIPING </field>
+	</record>
+
+	<record id="shipping_line_6" model="res.partner">
+		<field name="name"> SAFMARINE </field>
+	</record>
+
+	<record id="shipping_line_7" model="res.partner">
+		<field name="name"> ESL </field>
+	</record>
+
+	<record id="shipping_line_8" model="res.partner">
+		<field name="name"> MESSINA </field>
+	</record>
+
+	<record id="shipping_line_9" model="res.partner">
+		<field name="name"> WEC LINE </field>
+	</record>
+
+	<record id="shipping_line_10" model="res.partner">
+		<field name="name"> SAVON RIES </field>
+	</record>
+
+	<record id="shipping_line_11" model="res.partner">
+		<field name="name"> EVERGREEN LINE (EGL) </field>
+	</record>
+
+	<record id="shipping_line_12" model="res.partner">
+		<field name="name"> DIAMOND SHIPPING SERVICES </field>
+	</record>
+
+	<record id="shipping_line_13" model="res.partner">
+		<field name="name"> KOTHARI </field>
+	</record>
+
+	<record id="shipping_line_14" model="res.partner">
+		<field name="name"> U.A.S.C </field>
+	</record>
+
+	<record id="shipping_line_15" model="res.partner">
+		<field name="name"> GULF AGENCY SERVICE </field>
+	</record>
+
+	<record id="shipping_line_16" model="res.partner">
+		<field name="name"> Hapag-Lloyd ( HPL) </field>
+	</record>
+
+	<record id="shipping_line_17" model="res.partner">
+		<field name="name"> SORAM INDUSTRY </field>
+	</record>
+
+	<record id="shipping_line_18" model="res.partner">
+		<field name="name"> J.J. KHOTHARI ET CIE SARL </field>
+	</record>
+
+	<record id="shipping_line_19" model="res.partner">
+		<field name="name"> MAG INTL LOGISTICS FZCO </field>
+	</record>
+
+	<record id="shipping_line_20" model="res.partner">
+		<field name="name"> DJIBOUTI SHIPPING SERVICE </field>
+	</record>
+
+	<record id="shipping_line_21" model="res.partner">
+		<field name="name"> TRANSIT MARILL </field>
+	</record>
+
+	<record id="shipping_line_22" model="res.partner">
+		<field name="name"> MTS SHIPPING </field>
+	</record>
+	
+	<record id="shipping_line_22" model="res.partner">
+		<field name="name"> MTS SHIPPING </field>
+	</record>
+	
+ </data>
+</odoo>

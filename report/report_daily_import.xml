@@ -1,0 +1,101 @@
+<?xml version="1.0" encoding="utf-8"?>
+<openerp>
+<data>
+<template id="hatech_transit.report_daily_import">
+<t t-call="web.html_container">
+    <t t-call="web.external_layout"> 
+      <div>
+      <div style="text-align:right">
+                        <p> Djibouti , le <span t-esc="time.strftime('%d-%m-%Y %H:%M:%S')"/> 
+                        </p>
+                    </div>
+      <h1 style="text-align:center; font-weight:bold">  IMPORT SHIPMENT DAILY REPORT</h1>
+<body>
+<table class="table table-condensed">
+ 					<tr style="margin:1px"> 
+                       <th style="border-left:1px solid #dddddd; border-top:2px solid #dddddd; border:2px solid #dddddd; text-align:center">Notication Received Date</th>
+					   <!--th style="border-left:2px solid #dddddd; border-top:2px solid #dddddd; border:2px solid #dddddd; text-align:center">Operation Number</th-->
+					   <th style="border-right:1px solid #dddddd; border-top:2px solid #dddddd; border:2px solid #dddddd; text-align:center">Docs Receipt Date</th>
+					                           <th style="border-right:2px solid #dddddd; border-top:2px solid #dddddd; border:2px solid #dddddd; text-align:center">20P</th>
+                        <th style="border-right:2px solid #dddddd; border-top:2px solid #dddddd; border:2px solid #dddddd; text-align:center">40P</th>
+					   <th style="border-left:2px solid #dddddd; border-top:2px solid #dddddd; border:2px solid #dddddd; text-align:center">Shipping Ref</th>
+                       <!--<th style="border-left:2px solid #dddddd; border-top:2px solid #dddddd; border:2px solid #dddddd; text-align:center">Cut off</th>-->
+                       <th style="border-left:2px solid #dddddd; border-top:2px solid #dddddd; border:2px solid #dddddd; text-align:center">Job No</th>                                                
+                        <th style="border-right:2px solid #dddddd; border-top:2px solid #dddddd; border:2px solid #dddddd; text-align:center">Booking No</th>
+                        <th style="border-right:2px solid #dddddd; border-top:2px solid #dddddd; border:2px solid #dddddd; text-align:center">Truck/Wagon NO</th>
+
+
+						<th style="border-right:2px solid #dddddd; border-top:2px solid #dddddd; border:2px solid #dddddd; text-align:center">Container N°</th>
+					 	<th style="border-right:2px solid #dddddd; border-top:2px solid #dddddd; border:2px solid #dddddd; text-align:center">Commodity</th>
+                        <th style="border-right:2px solid #dddddd; border-top:2px solid #dddddd; border:2px solid #dddddd; text-align:center">Carrier</th>
+                        <th style="border-right:2px solid #dddddd; border-top:2px solid #dddddd; border:2px solid #dddddd; text-align:center">Release Order Received Date</th>
+                        <th style="border-right:2px solid #dddddd; border-top:2px solid #dddddd; border:2px solid #dddddd; text-align:center">Custom clearance completed Date</th>
+                        <th style="border-right:2px solid #dddddd; border-top:2px solid #dddddd; border:2px solid #dddddd; text-align:center">Truck/Train Offloading date</th>
+                        <th style="border-right:2px solid #dddddd; border-top:2px solid #dddddd; border:2px solid #dddddd; text-align:center">Vessel Booked and ETD</th>
+                    </tr>
+                    <tbody class="paiement_tbody">
+					 <t t-foreach="docs" t-as="o">
+					  <tr>
+					    <td style="border-left:2px solid #dddddd; border:2px solid #dddddd; border-top:2px solid #dddddd; text-align:left"> <span t-field="o.notification_received_date"/> </td>
+						<!--td style="border-left:2px solid #dddddd; border-top:2px solid #dddddd; border:2px solid #dddddd; text-align:left"><span t-field="o.operation_number"/></td-->
+						<td style="border-right:2px solid #dddddd; border-top:2px solid #dddddd; border:2px solid #dddddd; text-align:left"><span t-field="o.received_date"/></td>
+						<td style="border-left:2px solid #dddddd; border-top:2px solid #dddddd; border:2px solid #dddddd; text-align:left"><span t-field="o.container_20"/></td>
+										    <td style="border-left:2px solid #dddddd; border-top:2px solid #dddddd; border:2px solid #dddddd; text-align:left"> <span t-field="o.container_40"/></td>  
+					    <td style="border-left:2px solid #dddddd; border-top:2px solid #dddddd; border:2px solid #dddddd; text-align:left"><span t-field="o.atd_operation"/></td>
+					    <td style="border-left:2px solid #dddddd; border-top:2px solid #dddddd; border:2px solid #dddddd; text-align:left"><span t-field="o.name"/></td> 
+						<td style="border-left:2px solid #dddddd; border-top:2px solid #dddddd; border:2px solid #dddddd; text-align:left"><t t-foreach="o.containers_ids" t-as="container">
+    <span t-field="container.numero_booking"/>
+</t></td> 
+						<td style="border-left:2px solid #dddddd; border-top:2px solid #dddddd; border:2px solid #dddddd; text-align:left"><span t-field="o.numero_voyage"/>  </td>	
+					    <!--     <t t-foreach="o.goods_line_ids" t-as="lines_goods"> -->
+	
+					   <td style="border-left:2px solid #dddddd; border-top:2px solid #dddddd; border:2px solid #dddddd; text-align:left"> <t t-foreach="o.containers_ids" t-as="container">
+    <span t-field="container.container_number"/>
+</t> </td>
+					  
+					    <td style="border-left:2px solid #dddddd; border-top:2px solid #dddddd; border:2px solid #dddddd; text-align:left"> <span t-field="o.description"/> </td>
+					    <td style="border-left:2px solid #dddddd; border-top:2px solid #dddddd; border:2px solid #dddddd; text-align:left"><span t-field="o.shippingline_id.name"/> </td>
+					    <td style="border-left:2px solid #dddddd; border-top:2px solid #dddddd; border:2px solid #dddddd; text-align:left">  </td>
+					   <td style="border-left:2px solid #dddddd; border:2px solid #dddddd; border-top:2px solid #dddddd; text-align:left"/> 
+					    <td style="border-left:2px solid #dddddd; border-top:2px solid #dddddd; border:2px solid #dddddd; text-align:left"><span t-field="o.offloading_date"/></td>
+					    <td style="border-left:2px solid #dddddd; border-top:2px solid #dddddd; border:2px solid #dddddd; text-align:left"><span t-field="o.date_arrivee"/></td>
+					 
+					  </tr>
+					  </t>
+					</tbody>
+    <!-- <t t-foreach="docs" t-as="o">
+                    <div class="row">
+                    <br/> <br/><br/><br/>
+                     <h1>   
+                          <div style="height:2em"  class="col-xs-6 col-md-6"><strong> ATD Operation N°: </strong><span t-field="o.name"/> </div> 
+						<div  style="height:2em"  class="col-xs-6 col-md-6"><strong>ESL Operation	: </strong><span t-field="o.esl_operation"/></div>
+						<div style="height:2em"  class="col-xs-6 col-md-6"><strong> B/L               : </strong><span t-field="o.reference_dossier"/> </div>
+                        <div style="height:2em"  class="col-xs-12 col-md-12"><strong> Consign : </strong><span t-field="o.description"/> </div>
+                        <div style="height:2em"  class="col-xs-6 col-md-6"><strong>TIN N°              : </strong><span t-field="o.tin_number"/></div>
+						<div style="height:2em"  class="col-xs-12 col-md-12"><strong>Bach Number       : </strong><span t-field="o.batch_number"/></div>
+                        <div style="height:2em"  class="col-xs-6 col-md-6"><strong>Vessel Name         : </strong><span t-field="o.vessel"/></div>
+						<div style="height:2em"  class="col-xs-6 col-md-6"><strong>Voyage N°           : </strong><span t-field="o.numero_voyage"/></div>
+						
+						<div style="height:2em"  class="col-xs-6 col-md-6"><strong>ETA                 : </strong><span t-field="o.date_arrivee"/></div>
+						<div style="height:2em"  class="col-xs-6 col-md-6"><strong>Destination         : </strong><span t-field="o.destination_goods"/></div>
+						
+                        <div style="height:2em"  class="col-xs-6 col-md-6"><strong> Shipping Line      : </strong><span t-field="o.shippingline_id"/></div>
+                                         
+                        
+						
+												
+						<div style="height:2em"  class="col-xs-6 col-md-6"><strong>Commentaire         : </strong><span t-field="o.commentaire"/></div>
+						
+                             </h1>
+                   </div>
+             
+</t> -->
+</table>
+</body>
+
+</div>
+  </t>
+ </t>
+</template>
+</data>
+</openerp>

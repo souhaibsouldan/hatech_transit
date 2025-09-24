@@ -1,0 +1,40 @@
+<?xml version='1.0' encoding='utf-8'?>
+<openerp>
+<data>
+   <!--  <report
+        id="report_monthly_pensioners"
+        model="transitor.files"
+        string="Monthly Report"
+        name="hatech_transit.monthly_report"
+        file="hatech_transit.monthly_report"
+        report_type="qweb-pdf" /> -->
+
+    <template id="hatech_transit.monthly_report">
+    	 
+  		<!--	<t t-call="web.internal_layout"> -->
+ 
+		                <!--Calling our customize report header template-->
+		    
+		                <!-- <t t-call="hatech_transit.monthly_report_header"/> -->
+		                
+		 			<t t-call="web.html_container">
+		               <t t-call="web.external_layout">
+		                    <div > 
+		                     TEST CUSTOM REPORT 1
+		                         <div class="row">
+		                              Your report logic goes here   
+		                              TEST CUSTOM REPORT 1
+		                         </div>
+		                    </div>
+		                </t>
+		             </t>
+		    
+		                <!--Calling our customize report footer template-->
+		    
+		                <!-- <t t-call="hatech_transit.monthly_report_footer"/> -->
+	<!-- 	       </t>
+		 </t> -->
+                
+    </template>
+</data>
+</openerp>      
